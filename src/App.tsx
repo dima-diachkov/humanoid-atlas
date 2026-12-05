@@ -13,16 +13,19 @@ import ShopCategoryView from './components/ShopCategoryView';
 import { liveCategories, categoryBySlug, SHOP_GROUP_LABELS } from './data/shopCatalog';
 import SampleExplorer from './components/SampleExplorer';
 import Arena from './components/Arena';
+import KneeDriveResearch from './components/KneeDriveResearch';
+import LicensesPage from './components/LicensesPage';
 import './App.css';
 
 // Start fetching the skeleton model immediately on module load
 preloadPLY('/models/skeleton.ply');
 
-type TabGroup = 'overview' | 'industry' | 'shop' | 'arena' | 'hardware' | 'software' | 'hri' | 'cli' | 'api';
+type TabGroup = 'overview' | 'industry' | 'research' | 'shop' | 'arena' | 'hardware' | 'software' | 'hri' | 'cli' | 'api';
 
 const TAB_GROUPS: { id: TabGroup; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'industry', label: 'Industry' },
+  { id: 'research', label: 'Research' },
   { id: 'shop' as TabGroup, label: 'Shop' },
   { id: 'arena', label: 'Arena' },
   { id: 'hardware', label: 'Hardware' },
@@ -45,6 +48,8 @@ const TABS: { id: string; label: string; group: TabGroup; hidden?: boolean }[] =
   { id: 'funding', label: 'Funding', group: 'industry' },
   { id: 'timeline', label: 'Buildout', group: 'industry' },
   { id: 'factories', label: 'Factories', group: 'industry' },
+  // Research routes
+  { id: 'knee_drive', label: 'Knee Drive', group: 'research' },
   // Shop tabs are generated from the component catalog (see liveCategories()).
   // Arena
   { id: 'arena_oems', label: 'Atlas Arena', group: 'arena' },
@@ -96,6 +101,7 @@ const TAB_TO_PATH: Record<string, string> = {
   factories: '/industry/factories',
   geopolitics: '/industry/geopolitics',
   timeline: '/industry/buildout',
+  knee_drive: '/research/knee-drive',
   arena_oems: '/arena/humanoids',
   arena_suppliers: '/arena/suppliers',
   arena_vla: '/arena/vla',
@@ -149,6 +155,7 @@ const TAB_META: Record<string, { title: string; description: string }> = {
   geopolitics: { title: 'Humanoid Robot Geopolitics - US vs China Supply Chain | Humanoid Atlas', description: 'Geopolitical analysis of the humanoid robot supply chain. Compare US, China, and global supplier dependencies, self-sufficiency scores, and bottleneck exposure.' },
   network: { title: 'Humanoid Robot Supply Chain Network Graph | Humanoid Atlas', description: 'Interactive network visualization of all humanoid robot OEM-supplier relationships. Explore the full supply chain graph.' },
   timeline: { title: 'Humanoid Robot Industry Buildout Timeline | Humanoid Atlas', description: 'Timeline of humanoid robot development milestones, production ramp-ups, and industry buildout.' },
+  knee_drive: { title: 'Привод колінного суглоба | Humanoid Atlas', description: 'Україномовне дослідження архітектур колінного привода гуманоїда: високоредукторний привод, QDD і лінійний привод із важільним механізмом.' },
   // Shop meta is generated dynamically per component category (see tabMeta below).
   arena_oems: { title: 'Atlas Arena - Vote on the Best Humanoid | Atlas Arena', description: 'Head-to-head humanoid matchups. Vote on best specs, best value, most production-ready, and best design. Community-driven Elo rankings across 38 OEMs.' },
   arena_suppliers: { title: 'Supplier Arena - Vote on the Best Robotics Supplier | Atlas Arena', description: 'Head-to-head supplier matchups by component category. Compare motors, reducers, batteries, compute and more. Community-driven Elo rankings.' },
@@ -2064,6 +2071,10 @@ export default function App() {
     return <SampleExplorer slug={exploreMatch[1]} />;
   }
 
+  if (location.pathname === '/licenses') {
+    return <LicensesPage onBack={() => navigate(-1)} />;
+  }
+
   // ==================== CHANGELOG VIEW ====================
   if (location.pathname === '/changelog') {
     return (
@@ -2528,6 +2539,8 @@ export default function App() {
       )}
 
       <main className={activeTabGroup === 'shop' ? 'component-view' : activeTabGroup === 'cli' ? 'component-view' : activeTabGroup === 'api' ? 'component-view' : activeTabGroup === 'arena' ? 'component-view' : activeTab === 'skeleton' ? 'skeleton-view' : activeTab === 'network' ? 'skeleton-view' : activeTab === 'timeline' ? 'geo-view' : activeTab === 'geopolitics' ? 'geo-view' : activeTab === 'funding' ? 'geo-view' : activeTab === 'factories' ? 'geo-view' : 'component-view'}>
+        {activeTab === 'knee_drive' && <KneeDriveResearch />}
+
         {/* Skeleton tab */}
         {activeTab === 'skeleton' && (
           <div className={`skeleton-interactive${skeletonRegion && skeletonSidebarOpen && !isMobile ? ' skeleton-interactive--sidebar-open' : ''}`}>
@@ -2647,6 +2660,15 @@ export default function App() {
                             onClick={() => navigate(TAB_TO_PATH[skeletonPill!])}
                           >
                             View full {skeletonComponent.name} tab &rarr;
+                          </button>
+                        )}
+
+                        {activeSkeletonRegion.id === 'legs' && (
+                          <button
+                            className="skeleton-sidebar__nav-link"
+                            onClick={() => navigate(TAB_TO_PATH.knee_drive)}
+                          >
+                            Дослідити привод коліна
                           </button>
                         )}
 
