@@ -1,0 +1,69 @@
+# Knee-drive research MVP
+
+## Baseline audit
+
+- Upstream: `https://github.com/kingjulio8238/humanoid-atlas.git`
+- Initial commit: `be296cea851bec508c0974b36a69426f9044eb0d`
+- License: MIT (`LICENSE` preserved)
+- Stack: React 19, TypeScript, Vite 8, React Router, Three.js / React Three Fiber, Vercel functions
+- Package manager: pnpm; lockfile version 9 requires pnpm 9 or newer (pnpm 10.24.0 used for verification)
+- Data: structured TypeScript modules in `src/data`
+- Navigation: path-to-tab mapping in `src/App.tsx`, with `BrowserRouter` wildcard route
+- 3D: PLY/GLB assets in `public/models`, rendered by `src/components/PLYViewer.tsx`
+- API: Vercel functions under `api`; AI features use server-only `GROQ_API_KEY`
+- Deployment: Vercel SPA rewrites and model cache headers in `vercel.json`
+
+No `AGENTS.md` was present in the checkout. The repository documentation and code were both inspected.
+
+## Baseline checks
+
+- `pnpm build`: passed; existing warning for a client chunk above 500 kB
+- `pnpm exec vitest run`: 72 tests passed before implementation
+- `pnpm lint`: failed before implementation with 31 errors and 9 warnings in existing files, including hook-order, state-in-effect, memoization, and unused-variable findings
+
+These lint failures predate the knee-drive route and are not treated as regressions from this MVP.
+
+## Implemented route
+
+Open `/research/knee-drive` from the main `Research` navigation group, or select `Legs` on the skeleton and choose the Ukrainian knee-drive link.
+
+The route contains:
+
+1. Function and generalized mechanism overview.
+2. Problems and evidence quality.
+3. Three-architecture comparison with filters and missing-data states.
+4. Material and manufacturing dependencies.
+5. Commercial companies and research examples.
+6. Sources with publication/verification dates and evidence status.
+7. A guided scenario: “How to reduce knee-drive mass?”
+
+The data model lives in `src/data/kneeDrive.ts`. Integrity tests live in `src/data/kneeDrive.test.ts`.
+
+## Local development
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open `http://localhost:5173/research/knee-drive`.
+
+If the system pnpm cannot read lockfile version 9, use a current pnpm release through Corepack.
+
+## Vercel deployment
+
+1. Import the repository into one Vercel project.
+2. Use the existing Vite defaults (`pnpm build`, output `dist`).
+3. Add `GROQ_API_KEY` only as a server-side environment variable if existing AI features are enabled.
+4. Optionally add the existing Upstash variables from `.env.example` for counters.
+5. Deploy a preview and verify `/research/knee-drive`, source links, mobile layout, and existing Atlas routes.
+
+The knee-drive research route is fully static and works without AI keys. No preview deployment was created during the local implementation.
+
+## Asset provenance
+
+The new knee-drive route uses an original CSS/HTML mechanism diagram and no new external media. Provenance for pre-existing files in `public/models`, `public/shop`, and `public/videos` is not fully documented in the upstream repository; it remains a release-clearance gap.
+
+## Recommended next stage
+
+Define a representative knee load cycle and target envelope (robot mass, geometry, range of motion, gait, squat, fall case, voltage, cooling). Then add normalized torque-speed-efficiency maps and a calculation notebook/API that evaluates candidates under the same conditions instead of comparing headline maxima.
