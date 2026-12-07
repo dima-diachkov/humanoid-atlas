@@ -222,6 +222,50 @@ function ProblemsSection() {
   );
 }
 
+function RotaryComparison() {
+  const [angle, setAngle] = useState(60);
+  const [exploded, setExploded] = useState(false);
+  const comparison = { angle, exploded };
+
+  return (
+    <div className="knee-panel knee-panel--full">
+      <h2>High ratio vs. QDD</h2>
+      <p className="knee-panel__intro">Move both knees through the same angle and compare how far each motor turns.</p>
+      <div className="knee-compare-controls">
+        <label>
+          Shared knee angle <output>{angle}°</output>
+          <input type="range" min="0" max="85" value={angle} disabled={exploded} onChange={(event) => setAngle(Number(event.target.value))} aria-label="Shared knee angle" aria-valuetext={angle + ' degrees'} />
+        </label>
+        <div className="knee-compare-switch" role="group" aria-label="View for both models">
+          <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}>Motion</button>
+          <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}>Exploded view</button>
+        </div>
+      </div>
+      {exploded && <p className="knee-compare-note">Both assemblies are held at 35° for inspection. The motor travel values refer to the selected comparison angle.</p>}
+      <div className="knee-compare-models">
+        {(['high-ratio-rotary', 'qdd'] as const).map((architecture) => {
+          const diagram = <ArchitectureDiagram active={architecture} />;
+          return (
+            <div key={architecture} className="knee-compare-model">
+              <Suspense fallback={diagram}>
+                <KneeAssemblyModel architecture={architecture} fallback={diagram} comparison={comparison} />
+              </Suspense>
+            </div>
+          );
+        })}
+      </div>
+      <section className="knee-compare-reference" aria-labelledby="fha-reference">
+        <h3 id="fha-reference">Commercial example: Harmonic Drive FHA-14C</h3>
+        <p>With the 50:1 reduction and 24 V DC supply, the manufacturer lists 18 N·m maximum torque and 120 rpm maximum output speed as separate limits. The 3D assembly above illustrates the architecture.</p>
+        <div className="knee-inline-sources">
+          <a href="https://www.harmonicdrive.net/_hd/content/documents/FHA_MINI.pdf#page=8" target="_blank" rel="noreferrer">FHA-C Mini manual, 24 V ratings</a>
+          <a href="https://www.harmonicdrive.net/downloads/stp-files/fha-mini-actuator" target="_blank" rel="noreferrer">Manufacturer STEP downloads</a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 function ArchitecturesSection() {
   const [selected, setSelected] = useState<Set<KneeArchitectureId>>(() => new Set(kneeArchitectures.map((item) => item.id)));
   const visibleProducts = useMemo(() => commercialSolutions.filter((product) => selected.has(product.architectureId)), [selected]);
@@ -237,6 +281,7 @@ function ArchitecturesSection() {
 
   return (
     <section className="knee-section-grid">
+      <RotaryComparison />
       <div className="knee-panel knee-panel--full">
         <div className="knee-panel__eyebrow">Three candidate architectures</div>
         <h2>Architecture comparison</h2>

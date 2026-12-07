@@ -283,9 +283,15 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   }
 }
 
-export default function KneeAssemblyModel({ architecture, fallback }: { architecture: KneeArchitectureId; fallback: ReactNode }) {
-  const [exploded, setExploded] = useState(false);
-  const [angle, setAngle] = useState(24);
+export default function KneeAssemblyModel({ architecture, fallback, comparison }: {
+  architecture: KneeArchitectureId;
+  fallback: ReactNode;
+  comparison?: { angle: number; exploded: boolean };
+}) {
+  const [ownExploded, setExploded] = useState(false);
+  const [ownAngle, setAngle] = useState(24);
+  const angle = comparison?.angle ?? ownAngle;
+  const exploded = comparison?.exploded ?? ownExploded;
   const [part, setPart] = useState<Part>(architecture === 'linear-linkage' ? 'motor' : 'transmission');
   const rotary = architecture === 'linear-linkage' ? null : rotaryLayouts[architecture];
   const parts: Partial<Record<Part, PartInfo>> = architectureParts[architecture];
@@ -300,10 +306,10 @@ export default function KneeAssemblyModel({ architecture, fallback }: { architec
             <h3>{rotary?.title ?? 'Illustrative assembly'}</h3>
             {rotary && <p className="knee-model__example">{rotary.ratio}:1 example reduction</p>}
           </div>
-          <div className="knee-model__switch" role="group" aria-label="Assembly view">
+          {!comparison && <div className="knee-model__switch" role="group" aria-label="Assembly view">
             <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}>Motion</button>
             <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}>Exploded view</button>
-          </div>
+          </div>}
         </div>
         <div className="knee-model__viewport" role="region" aria-label="Orbitable 3D knee assembly">
           <Canvas camera={{ position: architecture === 'linear-linkage' ? [3.4, 1.7, 7.6] : [5.4, 1.9, 6.7], fov: 34 }} dpr={[1, 1.75]} frameloop="demand" fallback={fallback}>
@@ -323,7 +329,9 @@ export default function KneeAssemblyModel({ architecture, fallback }: { architec
         </div>
         <div className="knee-model__controls">
           {rotary && <p className="knee-model__clue">{rotary.clue}{!exploded && ' The output flange is shown as an outline to reveal the transmission.'}</p>}
-          {exploded ? (
+          {comparison ? (
+            <p className="knee-model__example">Motor travel from 0°: <strong>{((rotary?.ratio ?? 0) * angle / 360).toFixed(2)} turns</strong></p>
+          ) : exploded ? (
             <p className="knee-model__mode-note">Parts are separated to show how the assembly fits together.</p>
           ) : (
             <label className="knee-model__range">
