@@ -25,7 +25,7 @@ These lint failures predate the knee-drive route and are not treated as regressi
 
 ## Implemented route
 
-Open `/research/knee-drive` from the main `Research` navigation group, or select `Legs` on the skeleton and choose the Ukrainian knee-drive link.
+Open `/research/knee-drive` from the main `Research` navigation group, or select `Legs` on the desktop skeleton and choose `Explore the knee drive`.
 
 The route contains:
 

@@ -155,7 +155,7 @@ const TAB_META: Record<string, { title: string; description: string }> = {
   geopolitics: { title: 'Humanoid Robot Geopolitics - US vs China Supply Chain | Humanoid Atlas', description: 'Geopolitical analysis of the humanoid robot supply chain. Compare US, China, and global supplier dependencies, self-sufficiency scores, and bottleneck exposure.' },
   network: { title: 'Humanoid Robot Supply Chain Network Graph | Humanoid Atlas', description: 'Interactive network visualization of all humanoid robot OEM-supplier relationships. Explore the full supply chain graph.' },
   timeline: { title: 'Humanoid Robot Industry Buildout Timeline | Humanoid Atlas', description: 'Timeline of humanoid robot development milestones, production ramp-ups, and industry buildout.' },
-  knee_drive: { title: 'Привод колінного суглоба | Humanoid Atlas', description: 'Україномовне дослідження архітектур колінного привода гуманоїда: високоредукторний привод, QDD і лінійний привод із важільним механізмом.' },
+  knee_drive: { title: 'Knee Joint Drive | Humanoid Atlas', description: 'Explore high-ratio rotary, quasi-direct, and linear linkage drives for humanoid knees.' },
   // Shop meta is generated dynamically per component category (see tabMeta below).
   arena_oems: { title: 'Atlas Arena - Vote on the Best Humanoid | Atlas Arena', description: 'Head-to-head humanoid matchups. Vote on best specs, best value, most production-ready, and best design. Community-driven Elo rankings across 38 OEMs.' },
   arena_suppliers: { title: 'Supplier Arena - Vote on the Best Robotics Supplier | Atlas Arena', description: 'Head-to-head supplier matchups by component category. Compare motors, reducers, batteries, compute and more. Community-driven Elo rankings.' },
@@ -2668,7 +2668,7 @@ export default function App() {
                             className="skeleton-sidebar__nav-link"
                             onClick={() => navigate(TAB_TO_PATH.knee_drive)}
                           >
-                            Дослідити привод коліна
+                            Explore the knee drive
                           </button>
                         )}
 

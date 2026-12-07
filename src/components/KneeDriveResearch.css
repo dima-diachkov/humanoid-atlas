@@ -174,11 +174,73 @@
 .knee-diagram__rotary { position: absolute; top: 130px; left: calc(50% + 50px); display: grid; place-items: center; width: 94px; height: 84px; border: 2px solid currentColor; border-radius: 50%; color: #d65445; background: #fff; }
 .knee-diagram--qdd .knee-diagram__rotary { width: 118px; height: 104px; top: 120px; color: #287f71; }
 .knee-diagram__rotary::before { content: ''; position: absolute; left: -24px; width: 24px; border-top: 3px solid currentColor; }
-.knee-diagram__rotary span, .knee-diagram__linear span { max-width: 72px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 0.66rem; line-height: 1.25; }
-.knee-diagram__linear { position: absolute; top: 55px; left: calc(50% + 56px); display: grid; place-items: center; width: 58px; height: 150px; border: 2px solid #5964a8; background: #fff; transform: rotate(24deg); }
-.knee-diagram__link { position: absolute; height: 3px; background: #5964a8; transform-origin: 0 50%; }
-.knee-diagram__link--a { top: 183px; left: calc(50% + 24px); width: 88px; transform: rotate(-48deg); }
-.knee-diagram__link--b { top: 149px; left: calc(50% + 27px); width: 86px; transform: rotate(-11deg); }
+.knee-diagram__rotary span { max-width: 72px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 0.66rem; line-height: 1.25; }
+
+.knee-diagram--linear-linkage {
+  --linkage-color: #465395;
+  --upper-pin-x: calc(50% + 16px);
+  --upper-pin-y: 62px;
+  --lower-pin-x: calc(50% + 72px);
+  --lower-pin-y: 201px;
+}
+
+.knee-diagram--linear-linkage .knee-diagram__leg span { right: 51px; left: auto; }
+
+/* The screw runs between two pins. The lower pin connects to a lever fixed to the shank. */
+.knee-diagram__linear {
+  position: absolute;
+  z-index: 1;
+  top: var(--upper-pin-y);
+  left: var(--upper-pin-x);
+  width: 150px;
+  height: 4px;
+  background: var(--linkage-color);
+  transform: translateY(-50%) rotate(68deg);
+  transform-origin: 0 50%;
+}
+
+.knee-diagram__screw-body {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 84px;
+  height: 24px;
+  border: 2px solid var(--linkage-color);
+  border-radius: 4px;
+  background: #e6e9fa;
+  transform: translateY(-50%);
+}
+
+.knee-diagram__lever {
+  position: absolute;
+  top: var(--lower-pin-y);
+  left: var(--lower-pin-x);
+  width: 66px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--linkage-color);
+  transform: translateY(-50%) rotate(159deg);
+  transform-origin: 0 50%;
+}
+
+.knee-diagram--linear-linkage::before,
+.knee-diagram--linear-linkage::after {
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--linkage-color);
+  border-radius: 50%;
+  background: var(--knee-card);
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+.knee-diagram--linear-linkage::before { top: var(--upper-pin-y); left: var(--upper-pin-x); }
+.knee-diagram--linear-linkage::after { top: var(--lower-pin-y); left: var(--lower-pin-x); }
+.knee-diagram__label { position: absolute; color: var(--linkage-color); font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; }
+.knee-diagram__label--screw { top: 104px; left: calc(50% + 64px); }
+.knee-diagram__label--lever { top: 223px; left: calc(50% + 53px); }
 .knee-diagram__caption { position: absolute; right: 12px; bottom: 10px; left: 12px; text-align: center; font-size: 0.69rem; line-height: 1.4; color: var(--knee-muted); }
 
 .knee-panel__heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }

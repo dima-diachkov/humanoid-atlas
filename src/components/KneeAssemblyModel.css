@@ -1,0 +1,88 @@
+.knee-model {
+  overflow: hidden;
+  border: 1px solid #354759;
+  background: #101d2a;
+  color: #e9f1f8;
+}
+
+.knee-model__header,
+.knee-model__controls {
+  padding: 14px;
+}
+
+.knee-model__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #354759;
+}
+
+.knee-model__switch,
+.knee-model__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.knee-model button {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #52667b;
+  border-radius: 4px;
+  background: #182839;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.knee-model button:hover { border-color: #e9f1f8; }
+.knee-model button[aria-pressed='true'] {
+  background: #ffae6c;
+  border-color: #ffae6c;
+  color: #101d2a;
+}
+
+.knee-model :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.knee-model__viewport { position: relative; height: clamp(280px, 42vw, 420px); }
+.knee-model__hint {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  pointer-events: none;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #c3d3e2;
+}
+
+.knee-model__controls {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid #354759;
+  background: #142333;
+}
+
+.knee-model__range { display: grid; gap: 8px; }
+.knee-model__example,
+.knee-model__clue { margin: 0; color: #c3d3e2; line-height: 1.45; }
+.knee-model__example { font-size: 0.8125rem; }
+.knee-model__clue { font-size: 0.875rem; }
+.knee-model__range span { display: flex; justify-content: space-between; gap: 12px; }
+.knee-model__range output { font-variant-numeric: tabular-nums; color: #ffae6c; }
+.knee-model__range input { width: 100%; min-height: 28px; accent-color: #ffae6c; }
+.knee-model__mode-note { min-height: 55px; margin: 0; color: #c3d3e2; line-height: 1.45; }
+
+.knee-model__detail {
+  min-height: 132px;
+  padding: 12px;
+  border: 1px solid #354759;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.knee-model__detail p { margin: 5px 0; color: #c3d3e2; }
+.knee-model__detail a { color: #ffbd87; text-underline-offset: 3px; overflow-wrap: anywhere; }

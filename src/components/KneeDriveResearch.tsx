@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   commercialSolutions,
   kneeArchitectures,
@@ -14,31 +14,33 @@ import {
 } from '../data/kneeDrive';
 import './KneeDriveResearch.css';
 
+const KneeAssemblyModel = lazy(() => import('./KneeAssemblyModel'));
+
 type SectionId = 'overview' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
 
 const sections: { id: SectionId; label: string }[] = [
-  { id: 'overview', label: 'Функція і будова' },
-  { id: 'problems', label: 'Проблеми' },
-  { id: 'architectures', label: 'Порівняння' },
-  { id: 'materials', label: 'Матеріали' },
-  { id: 'ecosystem', label: 'Компанії й R&D' },
-  { id: 'sources', label: 'Джерела' },
+  { id: 'overview', label: 'Function and design' },
+  { id: 'problems', label: 'Challenges' },
+  { id: 'architectures', label: 'Compare' },
+  { id: 'materials', label: 'Materials' },
+  { id: 'ecosystem', label: 'Companies and research' },
+  { id: 'sources', label: 'Sources' },
 ];
 
 const statusLabels: Record<EvidenceStatus, string> = {
-  confirmed: 'Підтверджений факт',
-  'manufacturer-claim': 'Заява виробника',
-  'research-result': 'Дослідницький результат',
-  hypothesis: 'Гіпотеза',
+  confirmed: 'Confirmed fact',
+  'manufacturer-claim': 'Manufacturer claim',
+  'research-result': 'Research result',
+  hypothesis: 'Hypothesis',
 };
 
 const relationshipLabels = {
-  'consists-of': 'складається з',
-  'requires-material': 'потребує матеріалу',
-  'addresses-problem': 'намагається вирішити',
-  produces: 'виробляє',
-  researches: 'досліджує',
-  'conditional-alternative': 'може замінити за умов',
+  'consists-of': 'consists of',
+  'requires-material': 'requires material',
+  'addresses-problem': 'addresses',
+  produces: 'produces',
+  researches: 'researches',
+  'conditional-alternative': 'may replace under specific conditions',
 };
 
 const architectureColors: Record<KneeArchitectureId, string> = {
@@ -52,11 +54,11 @@ function EvidenceBadge({ status }: { status: EvidenceStatus }) {
 }
 
 function MissingMetric() {
-  return <span className="knee-missing" title="Виробник не опублікував зіставне значення">Не опубліковано</span>;
+  return <span className="knee-missing" title="The manufacturer has not published a comparable value">Not published</span>;
 }
 
 function SourceLinks({ ids }: { ids: string[] }) {
-  if (ids.length === 0) return <span className="knee-source-empty">Джерело для числового твердження не заявлено</span>;
+  if (ids.length === 0) return <span className="knee-source-empty">No source listed</span>;
   return (
     <span className="knee-inline-sources">
       {ids.map((id) => {
@@ -72,79 +74,89 @@ function SourceLinks({ ids }: { ids: string[] }) {
 }
 
 function ArchitectureDiagram({ active }: { active: KneeArchitectureId }) {
+  const isLinear = active === 'linear-linkage';
+  const description = isLinear
+    ? 'Illustrative knee drive. The motor and screw attach to the thigh. The rod pushes or pulls a lever fixed to the shank, turning it about the knee pivot.'
+    : 'Illustrative knee-drive diagram';
+
   return (
-    <div className={`knee-diagram knee-diagram--${active}`} aria-label="Узагальнена схема колінного привода">
-      <div className="knee-diagram__leg knee-diagram__leg--upper"><span>стегно</span></div>
+    <div className={`knee-diagram knee-diagram--${active}`} role="img" aria-label={description}>
+      <div className="knee-diagram__leg knee-diagram__leg--upper"><span>thigh</span></div>
       <div className="knee-diagram__joint">
         <span className="knee-diagram__joint-ring" />
-        <span className="knee-diagram__joint-label">коліно</span>
+        <span className="knee-diagram__joint-label">knee</span>
       </div>
-      <div className="knee-diagram__leg knee-diagram__leg--lower"><span>гомілка</span></div>
-      {active === 'linear-linkage' ? (
+      <div className="knee-diagram__leg knee-diagram__leg--lower"><span>shank</span></div>
+      {isLinear ? (
         <>
-          <div className="knee-diagram__linear"><span>motor + screw</span></div>
-          <div className="knee-diagram__link knee-diagram__link--a" />
-          <div className="knee-diagram__link knee-diagram__link--b" />
+          <div className="knee-diagram__lever" />
+          <div className="knee-diagram__linear"><span className="knee-diagram__screw-body" /></div>
+          <span className="knee-diagram__label knee-diagram__label--screw">Motor + screw</span>
+          <span className="knee-diagram__label knee-diagram__label--lever">Lever</span>
         </>
       ) : (
         <div className="knee-diagram__rotary">
           <span>{active === 'qdd' ? 'motor + low i' : 'motor + high i'}</span>
         </div>
       )}
-      <span className="knee-diagram__caption">Ілюстративна кінематика, не внутрішня будова конкретного робота</span>
+      <span className="knee-diagram__caption">Illustrative knee mechanism</span>
     </div>
   );
 }
 
 function OverviewSection() {
-  const [diagramArchitecture, setDiagramArchitecture] = useState<KneeArchitectureId>('high-ratio-rotary');
+  const [diagramArchitecture, setDiagramArchitecture] = useState<KneeArchitectureId>('linear-linkage');
+  const diagram = <ArchitectureDiagram active={diagramArchitecture} />;
 
   return (
     <div className="knee-section-grid">
       <section className="knee-panel knee-panel--lead">
-        <div className="knee-panel__eyebrow">Функція вузла</div>
-        <h2>Створити керований момент між стегном і гомілкою</h2>
+        <div className="knee-panel__eyebrow">Joint function</div>
+        <h2>Generate controlled torque between the thigh and shank</h2>
         <p>
-          Колінний привод згинає й розгинає ногу, утримує позу, поглинає або повертає енергію під час контакту
-          та має переживати ударні режими. Архітектуру треба оцінювати як систему: привод, передача, опори,
-          сенсори, силова електроніка, тепло й керування.
+          The knee drive flexes and extends the leg, holds posture, and absorbs or returns energy during contact.
+          It also has to withstand impacts. Evaluate the actuator, transmission, bearings, sensors, power electronics,
+          cooling, and control as a system.
         </p>
-        <div className="knee-function-strip" aria-label="Ключові функціональні вимоги">
-          <span>Момент у всьому ROM</span>
-          <span>Швидкість кроку</span>
-          <span>Контроль імпедансу</span>
-          <span>Теплова сталість</span>
-          <span>Безпечна відмова</span>
+        <div className="knee-function-strip" aria-label="Key functional requirements">
+          <span>Torque across the range of motion</span>
+          <span>Gait speed</span>
+          <span>Impedance control</span>
+          <span>Thermal limits</span>
+          <span>Safe failure behavior</span>
         </div>
       </section>
 
       <section className="knee-panel knee-panel--diagram">
-        <div className="knee-architecture-switch" role="group" aria-label="Архітектура на схемі">
+        <div className="knee-architecture-switch" role="group" aria-label="Architecture shown in the diagram">
           {kneeArchitectures.map((architecture) => (
             <button
               key={architecture.id}
               type="button"
               className={diagramArchitecture === architecture.id ? 'is-active' : ''}
+              aria-pressed={diagramArchitecture === architecture.id}
               onClick={() => setDiagramArchitecture(architecture.id)}
             >
               {architecture.shortName}
             </button>
           ))}
         </div>
-        <ArchitectureDiagram active={diagramArchitecture} />
+        <Suspense fallback={diagram}>
+          <KneeAssemblyModel key={diagramArchitecture} architecture={diagramArchitecture} fallback={diagram} />
+        </Suspense>
       </section>
 
       <section className="knee-panel knee-panel--full">
         <div className="knee-panel__heading-row">
           <div>
-            <div className="knee-panel__eyebrow">Маршрут дослідження</div>
-            <h2>Як зменшити масу привода коліна?</h2>
+            <div className="knee-panel__eyebrow">Research question</div>
+            <h2>How can we reduce knee-drive mass?</h2>
           </div>
           <EvidenceBadge status="hypothesis" />
         </div>
         <p className="knee-panel__intro">
-          Немає універсального відсотка покращення. Правильна ціль — зменшити масу й дистальну інерцію, не
-          порушивши RMS-момент, тепловий запас, ресурс і безпечність.
+          The objective is to reduce mass and distal inertia while meeting RMS torque, thermal margin,
+          service life, and safety requirements.
         </p>
         <div className="knee-path-grid">
           {massReductionPaths.map((path) => (
@@ -153,8 +165,8 @@ function OverviewSection() {
               <h3>{path.title}</h3>
               <p>{path.mechanism}</p>
               <dl>
-                <div><dt>Компроміси</dt><dd>{path.tradeoffs.join(' · ')}</dd></div>
-                <div><dt>Залежності</dt><dd>{path.dependencies.join(' · ')}</dd></div>
+                <div><dt>Tradeoffs</dt><dd>{path.tradeoffs.join(' · ')}</dd></div>
+                <div><dt>Dependencies</dt><dd>{path.dependencies.join(' · ')}</dd></div>
               </dl>
               <SourceLinks ids={path.sourceIds} />
             </article>
@@ -169,16 +181,16 @@ function ProblemsSection() {
   return (
     <section className="knee-section-grid">
       <div className="knee-panel knee-panel--full">
-        <div className="knee-panel__eyebrow">Питання до design review</div>
-        <h2>Основні обмеження не зводяться до peak torque</h2>
-        <p className="knee-panel__intro">Кожна картка — перевірка, яку треба закрити вимірюванням, моделлю або випробуванням.</p>
+        <div className="knee-panel__eyebrow">Design review</div>
+        <h2>What can limit knee-drive performance?</h2>
+        <p className="knee-panel__intro">Use these questions to guide measurements, modeling, and testing.</p>
         <div className="knee-problem-grid">
           {kneeProblems.map((problem, index) => (
             <article key={problem.id} className="knee-problem-card">
               <span className="knee-problem-card__index">0{index + 1}</span>
               <h3>{problem.name}</h3>
               <p>{problem.description}</p>
-              <div className="knee-question"><span>Перевірити</span>{problem.designQuestion}</div>
+              <div className="knee-question"><span>Check</span>{problem.designQuestion}</div>
               <div className="knee-chip-row">
                 {problem.affectedArchitectureIds.map((id) => (
                   <span key={id} style={{ borderColor: architectureColors[id] }}>
@@ -191,16 +203,16 @@ function ProblemsSection() {
         </div>
       </div>
       <div className="knee-panel knee-panel--full">
-        <div className="knee-panel__eyebrow">Якість доказів</div>
-        <h2>Що саме підтверджено</h2>
+        <div className="knee-panel__eyebrow">Evidence quality</div>
+        <h2>What does the evidence show?</h2>
         <div className="knee-claim-list">
           {kneeClaims.map((claim) => (
             <article key={claim.id}>
               <div className="knee-claim-list__top"><EvidenceBadge status={claim.status} /><SourceLinks ids={claim.sourceIds} /></div>
               <p>{claim.statement}</p>
               <dl>
-                <div><dt>Застосовність</dt><dd>{claim.applicability}</dd></div>
-                <div><dt>Невідоме</dt><dd>{claim.unknowns.join(' · ')}</dd></div>
+                <div><dt>Applicability</dt><dd>{claim.applicability}</dd></div>
+                <div><dt>Unknowns</dt><dd>{claim.unknowns.join(' · ')}</dd></div>
               </dl>
             </article>
           ))}
@@ -226,8 +238,8 @@ function ArchitecturesSection() {
   return (
     <section className="knee-section-grid">
       <div className="knee-panel knee-panel--full">
-        <div className="knee-panel__eyebrow">Три кандидати, не drop-in заміни</div>
-        <h2>Архітектурне порівняння</h2>
+        <div className="knee-panel__eyebrow">Three candidate architectures</div>
+        <h2>Architecture comparison</h2>
         <div className="knee-architecture-grid">
           {kneeArchitectures.map((architecture) => (
             <article key={architecture.id} className="knee-architecture-card" style={{ '--arch-color': architectureColors[architecture.id] } as React.CSSProperties}>
@@ -235,14 +247,14 @@ function ArchitecturesSection() {
               <h3>{architecture.name}</h3>
               <p>{architecture.principle}</p>
               <div className="knee-architecture-card__columns">
-                <div><h4>Переваги</h4><ul>{architecture.advantages.map((item) => <li key={item}>{item}</li>)}</ul></div>
-                <div><h4>Обмеження</h4><ul>{architecture.limitations.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                <div><h4>Advantages</h4><ul>{architecture.advantages.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                <div><h4>Limitations</h4><ul>{architecture.limitations.map((item) => <li key={item}>{item}</li>)}</ul></div>
               </div>
               <details>
-                <summary>Що змінюється при переході</summary>
+                <summary>What a change of architecture requires</summary>
                 <ul>{architecture.transitionChanges.map((item) => <li key={item}>{item}</li>)}</ul>
               </details>
-              <p className="knee-architecture-card__fit"><strong>Коли розглядати:</strong> {architecture.bestFit}</p>
+              <p className="knee-architecture-card__fit"><strong>When to consider it:</strong> {architecture.bestFit}</p>
             </article>
           ))}
         </div>
@@ -250,8 +262,8 @@ function ArchitecturesSection() {
 
       <div className="knee-panel knee-panel--full">
         <div className="knee-panel__heading-row">
-          <div><div className="knee-panel__eyebrow">8 комерційних референсів</div><h2>Каталожні рішення</h2></div>
-          <div className="knee-filter-row" aria-label="Фільтр архітектур">
+          <div><div className="knee-panel__eyebrow">8 commercial references</div><h2>Catalog products</h2></div>
+          <div className="knee-filter-row" aria-label="Architecture filter">
             {kneeArchitectures.map((architecture) => (
               <button
                 key={architecture.id}
@@ -267,7 +279,7 @@ function ArchitecturesSection() {
         </div>
         <div className="knee-table-wrap">
           <table className="knee-comparison-table">
-            <thead><tr><th>Рішення</th><th>Маса</th><th>Момент / сила</th><th>Швидкість</th><th>ККД</th><th>Ресурс</th><th>Ціна</th><th>Умови</th></tr></thead>
+            <thead><tr><th>Product</th><th>Mass</th><th>Torque / force</th><th>Speed</th><th>Efficiency</th><th>Service life</th><th>Price</th><th>Conditions</th></tr></thead>
             <tbody>
               {visibleProducts.map((product) => (
                 <tr key={product.id}>
@@ -284,12 +296,12 @@ function ArchitecturesSection() {
             </tbody>
           </table>
         </div>
-        <p className="knee-table-note">«Максимум», «піковий», «номінальний» і «тривалий» не об’єднані в одну колонку як еквівалентні. Ціни — лише за наявності публічної ціни на дату перевірки.</p>
+        <p className="knee-table-note">Compare ratings with matching definitions and test conditions. Prices reflect public listings at the verification date.</p>
       </div>
 
       <div className="knee-panel knee-panel--full">
-        <div className="knee-panel__eyebrow">Граф зв’язків</div>
-        <h2>Явні зв’язки моделі даних</h2>
+        <div className="knee-panel__eyebrow">Relationships</div>
+        <h2>How architectures, parts, and organizations relate</h2>
         <div className="knee-relationship-list">
           {kneeRelationships.map((relationship) => (
             <article key={relationship.id}>
@@ -310,18 +322,18 @@ function MaterialsSection() {
   return (
     <section className="knee-section-grid">
       <div className="knee-panel knee-panel--full">
-        <div className="knee-panel__eyebrow">Від матеріалу до процесу</div>
-        <h2>Матеріальні та виробничі залежності</h2>
-        <p className="knee-panel__intro">Це функціональні залежності, а не твердження про точний склад конкретного комерційного продукту.</p>
+        <div className="knee-panel__eyebrow">Materials and processes</div>
+        <h2>Material and manufacturing dependencies</h2>
+        <p className="knee-panel__intro">Material descriptions apply to component classes. Exact commercial formulations may be proprietary.</p>
         <div className="knee-material-grid">
           {materialDependencies.map((material) => (
             <article key={material.id}>
-              <div className="knee-material-card__top"><span>{material.architectureIds.length}/3 архітектур</span><SourceLinks ids={material.sourceIds} /></div>
+              <div className="knee-material-card__top"><span>{material.architectureIds.length}architectures</span><SourceLinks ids={material.sourceIds} /></div>
               <h3>{material.name}</h3>
               <p>{material.role}</p>
-              <h4>Критичні процеси</h4>
+              <h4>Critical processes</h4>
               <ul>{material.processes.map((process) => <li key={process}>{process}</li>)}</ul>
-              <div className="knee-material-risk"><strong>Що не можна пропустити</strong>{material.risk}</div>
+              <div className="knee-material-risk"><strong>Design risks</strong>{material.risk}</div>
             </article>
           ))}
         </div>
@@ -334,17 +346,17 @@ function EcosystemSection() {
   return (
     <section className="knee-section-grid">
       <div className="knee-panel knee-panel--full">
-        <div className="knee-panel__eyebrow">Комерційна вибірка</div>
-        <h2>Хто виробляє цей тип компонента</h2>
+        <div className="knee-panel__eyebrow">Commercial references</div>
+        <h2>Component manufacturers</h2>
         <div className="knee-company-grid">
           {Array.from(new Set(commercialSolutions.map((item) => item.company))).map((company) => {
             const products = commercialSolutions.filter((item) => item.company === company);
             return (
               <article key={company}>
-                <span className="knee-company-card__status">Тип компонента підтверджено</span>
+                <span className="knee-company-card__status">Component type documented</span>
                 <h3>{company}</h3>
                 <p>{products.map((item) => item.name).join(' · ')}</p>
-                <small>Постачання конкретному виробнику гуманоїдів у наведених джерелах не підтверджено.</small>
+                <small>The cited sources leave supply to specific humanoid manufacturers unverified.</small>
                 <SourceLinks ids={[...new Set(products.flatMap((item) => item.sourceIds))]} />
               </article>
             );
@@ -353,8 +365,8 @@ function EcosystemSection() {
       </div>
 
       <div className="knee-panel knee-panel--full">
-        <div className="knee-panel__eyebrow">5 дослідницьких прикладів</div>
-        <h2>Що вже перевіряли в лабораторіях</h2>
+        <div className="knee-panel__eyebrow">5 research examples</div>
+        <h2>What research teams tested</h2>
         <div className="knee-research-list">
           {researchDevelopments.map((item) => (
             <article key={item.id}>
@@ -363,7 +375,7 @@ function EcosystemSection() {
                 <span>{kneeArchitectures.find((architecture) => architecture.id === item.architectureId)?.shortName} · {item.organization}</span>
                 <h3>{item.name}</h3>
                 <p>{item.relevance}</p>
-                <div className="knee-transfer-limit"><strong>Межа перенесення</strong>{item.transferLimit}</div>
+                <div className="knee-transfer-limit"><strong>Limits of applicability</strong>{item.transferLimit}</div>
                 <SourceLinks ids={item.sourceIds} />
               </div>
             </article>
@@ -379,21 +391,21 @@ function SourcesSection() {
     <section className="knee-section-grid">
       <div className="knee-panel knee-panel--full">
         <div className="knee-panel__heading-row">
-          <div><div className="knee-panel__eyebrow">Перевірено 05.12.2026</div><h2>Джерела й статуси</h2></div>
+          <div><div className="knee-panel__eyebrow">Verified December 5, 2026</div><h2>Sources and evidence status</h2></div>
           <div className="knee-legend"><EvidenceBadge status="confirmed" /><EvidenceBadge status="manufacturer-claim" /><EvidenceBadge status="research-result" /><EvidenceBadge status="hypothesis" /></div>
         </div>
-        <p className="knee-panel__intro">Пріоритет: документація виробників, публікації й офіційні репозиторії. Дата перевірки — це не дата публікації.</p>
-        <p><a className="knee-source-list__link" href="/licenses">Ліцензії сторонніх компонентів</a></p>
+        <p className="knee-panel__intro">Sources include manufacturer documentation, research papers, and official repositories. Each entry gives its verification date and publication date when known.</p>
+        <p><a className="knee-source-list__link" href="/licenses">Third-party licenses</a></p>
         <div className="knee-source-list">
           {kneeSources.map((source, index) => (
             <article key={source.id}>
               <span className="knee-source-list__index">{String(index + 1).padStart(2, '0')}</span>
               <div>
-                <span className="knee-source-list__meta">{source.kind === 'manufacturer' ? 'Виробник' : source.kind === 'paper' ? 'Публікація' : 'Репозиторій'} · перевірено {source.lastVerified}{source.publishedAt ? ` · опубліковано ${source.publishedAt}` : ''}</span>
+                <span className="knee-source-list__meta">{source.kind === 'manufacturer' ? 'Manufacturer' : source.kind === 'paper' ? 'Publication' : 'Repository'} · verified {source.lastVerified}{source.publishedAt ? ` · published ${source.publishedAt}` : ''}</span>
                 <h3>{source.title}</h3>
                 <p>{source.publisher}{source.note ? ` — ${source.note}` : ''}</p>
               </div>
-              <a className="knee-source-list__link" href={source.url} target="_blank" rel="noreferrer">Відкрити джерело</a>
+              <a className="knee-source-list__link" href={source.url} target="_blank" rel="noreferrer">View source</a>
             </article>
           ))}
         </div>
@@ -418,22 +430,22 @@ export default function KneeDriveResearch() {
       <div className="knee-hero">
         <div className="knee-hero__copy">
           <span className="knee-hero__kicker">Research route 01 / hardware</span>
-          <h1>Привод колінного суглоба</h1>
-          <p>Від функції й механіки до альтернатив, матеріалів, компаній та доказів.</p>
+          <h1>Knee joint drive</h1>
+          <p>Explore how humanoid knee drives work and compare architectures, materials, manufacturers, and evidence.</p>
           <div className="knee-hero__warning">
-            Узагальнена інженерна модель. Схеми не показують точну внутрішню будову Tesla Optimus, Figure,
-            Unitree чи іншого конкретного робота.
+            The diagrams show representative engineering concepts.
+            Internal construction varies by robot.
           </div>
         </div>
-        <div className="knee-hero__stats" aria-label="Обсяг дослідження">
-          <div><strong>3</strong><span>архітектури</span></div>
-          <div><strong>{commercialSolutions.length}</strong><span>комерційних референсів</span></div>
-          <div><strong>{researchDevelopments.length}</strong><span>R&amp;D прикладів</span></div>
-          <div><strong>{kneeSources.length}</strong><span>першоджерел</span></div>
+        <div className="knee-hero__stats" aria-label="Research coverage">
+          <div><strong>3</strong><span>architectures</span></div>
+          <div><strong>{commercialSolutions.length}</strong><span>commercial references</span></div>
+          <div><strong>{researchDevelopments.length}</strong><span>research examples</span></div>
+          <div><strong>{kneeSources.length}</strong><span>primary sources</span></div>
         </div>
       </div>
 
-      <nav className="knee-section-nav" aria-label="Розділи дослідження">
+      <nav className="knee-section-nav" aria-label="Research sections">
         {sections.map((section) => (
           <button key={section.id} type="button" className={activeSection === section.id ? 'is-active' : ''} onClick={() => selectSection(section.id)}>
             {section.label}
