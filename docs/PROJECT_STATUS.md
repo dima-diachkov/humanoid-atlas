@@ -27,7 +27,7 @@ Build an engineering research portal for humanoid robotics. A user can select a 
 | Verified branch baseline (2026-12-19) | `0e55d22` matched the user fork and was deployed to protected staging before the asset audit changes. |
 | Local development | `pnpm dev`, then http://127.0.0.1:5173/research/knee-drive |
 | Vercel project | `humanoid-atlas-knee-preview` |
-| Confirmed deployment (2026-12-19) | [Protected staging preview](https://humanoid-atlas-knee-preview-fikx5j4av-dimadiachkovs-projects.vercel.app/research/knee-drive#architectures) — `0e55d22`, READY, staging, anonymous HTTP 302. Vite JS/CSS names and reported sizes matched the local build. |
+| Latest confirmed deployment (2026-12-19) | [Protected staging preview](https://humanoid-atlas-knee-preview-2ovc35va5-dimadiachkovs-projects.vercel.app/research/knee-drive#architectures) — `2f3c623`, READY, staging, anonymous HTTP 302. All four Vite output names reproduced locally with the Git LF copy of LICENSE. |
 | Production merge | Pending. The application feature is still on its feature branch. |
 
 The staging deployment was manually initiated from the GitHub commit. Automatic Git-to-Vercel deployment has not been verified. Re-check remote state and deployment status before changing or reporting them. Do not expose private preview content or purchase services during routine builds.
@@ -61,12 +61,12 @@ Important code and evidence locations:
 | --- | --- | --- |
 | Production build | Passed on 2026-12-19, with existing large-bundle warning (~2.07 MB main JS before gzip) | Repeat for each code release |
 | Unit/integrity tests | 81 passed on 2026-12-19, including 4 rotary motion cases | Repeat for each code release |
-| Lint | Relevant changed files passed. Baseline full-repository lint had 31 errors and 9 warnings. | Keep new files clean and avoid unrelated refactors |
+| Lint | License page and knee files passed. App.tsx has the same 4 errors and 3 warnings as before this audit. Baseline full-repository lint had 31 errors and 9 warnings. | Keep new files clean and avoid unrelated refactors |
 | Single assembly browser QA | All three models, component selection, and retention of 85° through mode switches passed locally on 2026-12-19 | Recheck after viewer changes |
 | Local comparison QA | Tested development and production builds. Checked 1440 × 960, 390 × 844 and 320 × 680 browser viewports across the run. Verified shared angles, motor travel, inspection, filters, source URLs, Back/Forward, Research, Skeleton → Legs and All OEMs. | Repeat [browser checks](knee-drive-mvp.md#repeatable-browser-checks) on protected staging. Mobile checks used viewport emulation. |
 | WebGL fallback | Simulated unavailable contexts in the dev-only fixture. SVG views retained the angle controls, component cards and rotary readouts. Checked linear at 0° and separated rotary models at 85°. | Test physical low-power devices when available |
 | Source availability | Probed 14 source URLs and 2 additional links. Replaced stale FHA and CASM links with manufacturer documents hosted by distributors. Matched the PRS paper by title via Crossref and verified the DOI redirect to IEEE (HTTP 202). | Full text access was not verified. Re-check external links before release. |
-| Staging preview protection | Confirmed for all addresses. Build and authentication redirect verified for `0e55d22`. | Confirm the latest build after login in a desktop and a mobile viewport |
+| Staging preview protection | Confirmed for all addresses. Build and authentication redirect verified for `2f3c623`. Authenticated browser QA still pending. | Confirm the latest build after login in a desktop and a mobile viewport |
 | Inherited media | [3D audit](ASSET_RIGHTS.md) completed. 2 WebXR hand GLBs cleared with MIT notice. 14 PLYs and 14 STEP files on hold. | Replace, exclude or obtain permissions. Review non-3D media separately. Run `pnpm check:3d` on the release artifact. |
 | CAD assets | Previous manufacturer STEP URL returned HTTP 404. No verified replacement or redistribution rights | Locate the matching CAD file, verify terms and retain notices |
 | Engineering performance data | Comparable load-cycle measurements, service-life data, cooling conditions, and consistent efficiency maps remain incomplete | Define a common test envelope and clearly expose missing inputs |
@@ -122,3 +122,4 @@ Release changes as logical commits in the user fork. Validate locally with `pnpm
 | 2026-12-19 | Owner requested a living file for facts, decisions, and plans. Recorded the current state and added repository instructions to keep it updated. |
 | 2026-12-19 | Local QA corrected the fixed 35° inspection pose, filtered product counts, history navigation and source destinations. Replaced static CSS diagrams with angle-aware SVG fallback. Added motion tests and a dev-only no-WebGL fixture. Authenticated staging QA remains open. |
 | 2026-12-19 | Verified staging build for `0e55d22`. Identified 10 PLYs by SHA-256 and 2 WebXR hands by Git blob. Added the WebXR notice, updated /licenses and restricted skeleton preloading to the homepage. Tested the manual 3D check on the full build (28 held), approved hands (pass), missing notice and changed content (both fail). |
+| 2026-12-19 | Confirmed GitHub application commit `2f3c623` and Vercel staging `dpl_EkWALdLMGey2ATrC5VU13EziVpp8`. Local browser verified the Atlas and WebXR license texts, knee comparison and absence of PLY requests until Overview. The manual 3D release check remains red. No production merge. |
