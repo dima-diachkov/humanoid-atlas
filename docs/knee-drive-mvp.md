@@ -50,6 +50,17 @@ Open `http://localhost:5173/research/knee-drive`.
 
 If the system pnpm cannot read lockfile version 9, use a current pnpm release through Corepack.
 
+## Repeatable browser checks
+
+Run the development server and test the route on a wide screen and a mobile viewport. Also run `pnpm build` and `pnpm preview` to check the production build locally.
+
+1. Open Overview → Skeleton → Legs → Explore the knee drive. Check the Research menu separately. Select each section, reload a deep link, and use browser Back and Forward.
+2. On Function and design, switch among all three assemblies. Change the angle, select a component, and switch between Motion and Exploded view. The leg pose and selected part should be preserved when switching modes.
+3. On Compare, check the High ratio and QDD readouts at 0° (0.00 and 0.00 turns), 60° (8.33 and 0.67), and 85° (11.81 and 0.94). The models should separate at the selected angle. The slider is locked during inspection. Return to Motion to unlock it.
+4. Deselect High ratio and then QDD in the catalog. Expect 6 and then 2 of 8 records. The last active filter must remain selected. Verify that only the table and navigation strips scroll horizontally at phone widths.
+5. On the development server only, open [the no-WebGL test page](http://127.0.0.1:5173/tools/knee-no-webgl.html#architectures). It simulates unavailable WebGL contexts in that document. Verify both SVG diagrams, shared angle, separation, component cards, and the linear diagram on Function and design. This fixture is outside the production entry points.
+6. Verify all source targets, including the actual document reached after redirects. A successful response from a generic library page does not verify a document. Confirm staging separately with an authenticated session.
+
 ## Vercel deployment
 
 1. Import the repository into one Vercel project.
@@ -62,7 +73,7 @@ The knee-drive research route is fully static and works without AI keys. The ini
 
 ## Asset provenance
 
-The knee-drive route uses original procedural Three.js models and CSS/HTML fallback diagrams with no new external media. Provenance for pre-existing files in `public/models`, `public/shop`, and `public/videos` is not fully documented in the upstream repository; it remains a release-clearance gap.
+The knee-drive route uses original procedural Three.js models and interactive SVG fallback diagrams with no new external media. Provenance for pre-existing files in `public/models`, `public/shop`, and `public/videos` is not fully documented in the upstream repository; it remains a release-clearance gap.
 
 ## Recommended next stage
 

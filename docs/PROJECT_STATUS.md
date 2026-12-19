@@ -24,7 +24,7 @@ Build an engineering research portal for humanoid robotics. A user can select a 
 | Original (`upstream`) | [kingjulio8238/humanoid-atlas](https://github.com/kingjulio8238/humanoid-atlas) |
 | Feature branch | [feature/knee-drive-mvp](https://github.com/dima-diachkov/humanoid-atlas/tree/feature/knee-drive-mvp) |
 | Initial upstream commit | `be296cea851bec508c0974b36a69426f9044eb0d` |
-| Latest application commit checked on 2026-12-19 | `4869e63` — shared-angle comparison. Local branch and remote-tracking branch matched at the start of this documentation update. |
+| Local QA baseline (2026-12-19) | `d3bd565` on the feature branch matched the fork before the QA fixes below. The earlier preview used `4869e63`. |
 | Local development | `pnpm dev`, then http://127.0.0.1:5173/research/knee-drive |
 | Vercel project | `humanoid-atlas-knee-preview` |
 | Latest confirmed deployment (2026-12-07) | [Protected staging preview](https://humanoid-atlas-knee-preview-ms6pep35x-dimadiachkovs-projects.vercel.app/research/knee-drive#architectures) — built from `4869e63`, Vercel reported READY and required authentication (HTTP 302 to login). |
@@ -42,7 +42,7 @@ The staging deployment was manually initiated from the GitHub commit. Automatic 
 | Architecture models | High ratio (strain-wave), QDD (planetary), and linear linkage. Original procedural Three.js assemblies with orbit/zoom, Motion, and Exploded view. |
 | Component inspection | Click/select representative assembly components, read descriptions, follow source links. |
 | Rotary comparison | Side-by-side models, shared 0–85° angle, synchronized mode, motor travel readouts. Example ratios 50:1 and 4:1 are illustrative. |
-| Commercial example | FHA-14C 50:1, 24 V DC, with manufacturer manual and STEP download page. Vendor CAD is currently linked, and importing it into a model is pending. |
+| Commercial example | FHA-14C 50:1, 24 V DC, with [manufacturer manual](https://www.electromate.ca/media/assets/catalog-library/pdfs/harmonic-drive/fha_mini.pdf) section 1-4-2. The old STEP link returned 404 and was removed. No vendor CAD imported. |
 | Guided research route | How can we reduce knee-drive mass? Qualitative approaches, compromises, and dependencies. |
 | Data integrity | Tests cover unique IDs, resolution of relationships and sources, and the intended sample size. |
 | Licenses | MIT notice preserved, third-party notices and website licenses route provided. |
@@ -59,14 +59,16 @@ Important code and evidence locations:
 
 | Check | Last recorded result | Next action |
 | --- | --- | --- |
-| Production build | Passed on 2026-12-07, with existing large-bundle warning | Repeat for each code release |
-| Unit/integrity tests | 77 passed on 2026-12-07 | Repeat for each code release |
+| Production build | Passed on 2026-12-19, with existing large-bundle warning (~2.07 MB main JS before gzip) | Repeat for each code release |
+| Unit/integrity tests | 81 passed on 2026-12-19, including 4 rotary motion cases | Repeat for each code release |
 | Lint | Relevant changed files passed. Baseline full-repository lint had 31 errors and 9 warnings. | Keep new files clean and avoid unrelated refactors |
-| Single assembly browser QA | Three models, angle controls, exploded views, and component cards tested earlier | Recheck after viewer changes |
-| Latest comparison browser QA | Desktop/mobile interaction verification pending. Browser tool failed before final visual checks. | Verify shared angle/mode, component selection, card links, layout and fallback |
-| Staging preview protection | Confirmed 2026-12-07 | Recheck access after any deployment settings change |
+| Single assembly browser QA | All three models, component selection, and retention of 85° through mode switches passed locally on 2026-12-19 | Recheck after viewer changes |
+| Local comparison QA | Tested development and production builds. Checked 1440 × 960, 390 × 844 and 320 × 680 browser viewports across the run. Verified shared angles, motor travel, inspection, filters, source URLs, Back/Forward, Research, Skeleton → Legs and All OEMs. | Repeat [browser checks](knee-drive-mvp.md#repeatable-browser-checks) on protected staging. Mobile checks used viewport emulation. |
+| WebGL fallback | Simulated unavailable contexts in the dev-only fixture. SVG views retained the angle controls, component cards and rotary readouts. Checked linear at 0° and separated rotary models at 85°. | Test physical low-power devices when available |
+| Source availability | Probed 14 source URLs and 2 additional links. Replaced stale FHA and CASM links with manufacturer documents hosted by distributors. Matched the PRS paper by title via Crossref and verified the DOI redirect to IEEE (HTTP 202). | Full text access was not verified. Re-check external links before release. |
+| Staging preview protection | HTTP 302 to Vercel login on 2026-12-19. Browser connection reset at login. No authenticated staging UI check or new deployment confirmed. | Verify the updated branch in a protected deployment and repeat browser QA after sign-in |
 | Inherited media | Full provenance and reuse rights under `public/models`, `public/shop`, and `public/videos` remain undocumented | Inventory and verify assets used in a public release, or replace/exclude unverified assets |
-| CAD assets | Manufacturer STEP source linked. Redistribution rights and in-browser asset integration still need checking | Verify terms for the selected file and retain notices |
+| CAD assets | Previous manufacturer STEP URL returned HTTP 404. No verified replacement or redistribution rights | Locate the matching CAD file, verify terms and retain notices |
 | Engineering performance data | Comparable load-cycle measurements, service-life data, cooling conditions, and consistent efficiency maps remain incomplete | Define a common test envelope and clearly expose missing inputs |
 
 Vercel initially classified two attempts as production. One was removed and one canceled. A later protected staging deployment succeeded with authentication applied to all project addresses.
@@ -78,7 +80,8 @@ Vercel initially classified two attempts as production. One was removed and one 
 - [x] Maintain a live project record in this repository.
 - [x] Build the three generalized models and add shared-angle rotary comparison.
 - [x] Push the feature to the user fork and create a protected Vercel staging deployment.
-- [ ] Re-establish browser access and verify the deployed route on desktop and mobile, including the shared slider, mode switches, source links, navigation, rendering fallback, and existing Atlas views.
+- [x] Verify the local knee route and comparison, mobile-width layout, navigation, source destinations, fallback and representative Atlas views. See [repeatable checks](knee-drive-mvp.md#repeatable-browser-checks).
+- [ ] Verify the updated feature branch on protected staging, including desktop/mobile browser checks after login. Keep protection enabled.
 - [ ] Review inherited asset provenance and release readiness. Record what can be published and handle remaining uncertain assets.
 - [ ] Merge the verified feature into the user's `main` when release checks are satisfied. Confirm the Git result and deployment behavior.
 
@@ -116,3 +119,4 @@ Release changes as logical commits in the user fork. Validate locally with `pnpm
 | 2026-12-06 | Switched to English-only UI, created procedural interactive 3D assemblies, then exposed the differences between strain-wave and planetary drives. |
 | 2026-12-07 | Created and configured the owner's GitHub fork, pushed the feature branch, added synchronized rotary comparison and the FHA-14C reference, and produced protected staging deployment. |
 | 2026-12-19 | Owner requested a living file for facts, decisions, and plans. Recorded the current state and added repository instructions to keep it updated. |
+| 2026-12-19 | Local QA corrected the fixed 35° inspection pose, filtered product counts, history navigation and source destinations. Replaced static CSS diagrams with angle-aware SVG fallback. Added motion tests and a dev-only no-WebGL fixture. Authenticated staging QA remains open. |

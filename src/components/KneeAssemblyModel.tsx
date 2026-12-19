@@ -3,6 +3,8 @@ import { Canvas, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Quaternion, Shape, Vector3 } from 'three';
 import { kneeSources, type KneeArchitectureId } from '../data/kneeDrive';
+import KneeDiagram from './KneeDiagram';
+import { rotaryLayouts, rotaryMotion } from './kneeMotion';
 import './KneeAssemblyModel.css';
 
 const linearParts = {
@@ -27,10 +29,18 @@ const qddParts = {
 } as const;
 
 const architectureParts = { 'linear-linkage': linearParts, 'high-ratio-rotary': highRatioParts, qdd: qddParts };
-const rotaryLayouts = {
-  'high-ratio-rotary': { title: 'Strain-wave drive', ratio: 50, direction: -1, color: '#ffac72', clue: 'Look for the amber elliptical wave generator inside the flexspline.' },
-  qdd: { title: 'Quasi-direct drive', ratio: 4, direction: 1, color: '#69ded0', clue: 'Look for the three planet gears around the teal sun gear.' },
-} as const;
+function supportsWebGL() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+
+const canRender3D = supportsWebGL();
+
 type Part = keyof typeof linearParts | keyof typeof highRatioParts;
 type PartInfo = { name: string; description: string; source: string };
 type Point = [number, number, number];
@@ -88,7 +98,7 @@ type AssemblyProps = {
 };
 
 function LinearAssembly({ angle, exploded, selected, onSelect }: AssemblyProps) {
-  const radians = (exploded ? 35 : angle) * Math.PI / 180;
+  const radians = angle * Math.PI / 180;
   const end = shankPin.clone().applyAxisAngle(kneeAxis, radians);
   const axis = end.clone().sub(thighPin);
   const length = axis.length();
@@ -181,8 +191,7 @@ function Gear({ teeth, pitch, color }: { teeth: number; pitch: number; color: st
 
 function RotaryAssembly({ angle, exploded, selected, onSelect, qdd }: AssemblyProps & { qdd: boolean }) {
   const layout = rotaryLayouts[qdd ? 'qdd' : 'high-ratio-rotary'];
-  const outputAngle = (exploded ? 35 : angle) * Math.PI / 180;
-  const inputAngle = layout.ratio * layout.direction * outputAngle;
+  const { outputAngle, inputAngle } = rotaryMotion(qdd ? 'qdd' : 'high-ratio-rotary', angle);
   const radius = qdd ? 0.69 : 0.37;
   const select = (part: Part) => (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
@@ -283,9 +292,8 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   }
 }
 
-export default function KneeAssemblyModel({ architecture, fallback, comparison }: {
+export default function KneeAssemblyModel({ architecture, comparison }: {
   architecture: KneeArchitectureId;
-  fallback: ReactNode;
   comparison?: { angle: number; exploded: boolean };
 }) {
   const [ownExploded, setExploded] = useState(false);
@@ -294,64 +302,70 @@ export default function KneeAssemblyModel({ architecture, fallback, comparison }
   const exploded = comparison?.exploded ?? ownExploded;
   const [part, setPart] = useState<Part>(architecture === 'linear-linkage' ? 'motor' : 'transmission');
   const rotary = architecture === 'linear-linkage' ? null : rotaryLayouts[architecture];
+  const travel = architecture === 'linear-linkage' ? null : rotaryMotion(architecture, angle).travel.toFixed(2);
+  const fallback = <KneeDiagram architecture={architecture} angle={angle} exploded={exploded} />;
   const parts: Partial<Record<Part, PartInfo>> = architectureParts[architecture];
   const info = parts[part] ?? parts.motor!;
   const source = kneeSources.find((item) => item.id === info.source);
 
   return (
-    <SceneBoundary fallback={fallback}>
-      <div className="knee-model">
-        <div className="knee-model__header">
-          <div>
-            <h3>{rotary?.title ?? 'Illustrative assembly'}</h3>
-            {rotary && <p className="knee-model__example">{rotary.ratio}:1 example reduction</p>}
-          </div>
-          {!comparison && <div className="knee-model__switch" role="group" aria-label="Assembly view">
-            <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}>Motion</button>
-            <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}>Exploded view</button>
-          </div>}
+    <div className="knee-model">
+      <div className="knee-model__header">
+        <div>
+          <h3>{rotary?.title ?? 'Illustrative assembly'}</h3>
+          {rotary && <p className="knee-model__example">{rotary.ratio}:1 example reduction</p>}
         </div>
-        <div className="knee-model__viewport" role="region" aria-label="Orbitable 3D knee assembly">
-          <Canvas camera={{ position: architecture === 'linear-linkage' ? [3.4, 1.7, 7.6] : [5.4, 1.9, 6.7], fov: 34 }} dpr={[1, 1.75]} frameloop="demand" fallback={fallback}>
-            <color attach="background" args={['#101d2a']} />
-            <hemisphereLight args={['#ecf5ff', '#425575', 2.4]} />
-            <directionalLight position={[4, 6, 5]} intensity={3} />
-            <directionalLight position={[-4, 2, -3]} color="#79a5ff" intensity={2} />
-            <group position={[0, -1.84, 0]}><gridHelper args={[12, 30, '#415772', '#273c52']} /></group>
-            {architecture === 'linear-linkage' ? (
-              <LinearAssembly angle={angle} exploded={exploded} selected={part} onSelect={setPart} />
-            ) : (
-              <RotaryAssembly angle={angle} exploded={exploded} selected={part} onSelect={setPart} qdd={architecture === 'qdd'} />
-            )}
-            <OrbitControls target={[0.12, 0.05, 0]} enablePan={false} minDistance={4.6} maxDistance={11} />
-          </Canvas>
-          <span className="knee-model__hint">Drag to orbit · Scroll or pinch to zoom</span>
+        {!comparison && <div className="knee-model__switch" role="group" aria-label="Assembly view">
+          <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}>Motion</button>
+          <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}>Exploded view</button>
+        </div>}
+      </div>
+      <div className="knee-model__viewport" role="region" aria-label={`${rotary?.title ?? 'Linear linkage'} knee assembly`}>
+        <SceneBoundary fallback={fallback}>
+          {canRender3D ? (
+            <>
+              <Canvas camera={{ position: architecture === 'linear-linkage' ? [3.4, 1.7, 7.6] : [5.4, 1.9, 6.7], fov: 34 }} dpr={[1, 1.75]} frameloop="demand" fallback={fallback}>
+                <color attach="background" args={['#101d2a']} />
+                <hemisphereLight args={['#ecf5ff', '#425575', 2.4]} />
+                <directionalLight position={[4, 6, 5]} intensity={3} />
+                <directionalLight position={[-4, 2, -3]} color="#79a5ff" intensity={2} />
+                <group position={[0, -1.84, 0]}><gridHelper args={[12, 30, '#415772', '#273c52']} /></group>
+                {architecture === 'linear-linkage' ? (
+                  <LinearAssembly angle={angle} exploded={exploded} selected={part} onSelect={setPart} />
+                ) : (
+                  <RotaryAssembly angle={angle} exploded={exploded} selected={part} onSelect={setPart} qdd={architecture === 'qdd'} />
+                )}
+                <OrbitControls target={[0.12, 0.05, 0]} enablePan={false} minDistance={4.6} maxDistance={11} />
+              </Canvas>
+              <span className="knee-model__hint">Drag to orbit · Scroll or pinch to zoom</span>
+            </>
+          ) : fallback}
+        </SceneBoundary>
+      </div>
+      <div className="knee-model__controls">
+        {rotary && <p className="knee-model__clue">{rotary.clue}{canRender3D && !exploded && ' The output flange is shown as an outline to reveal the transmission.'}</p>}
+        {comparison ? (
+          <p className="knee-model__example">Motor travel from 0°: <strong>{travel} turns</strong></p>
+        ) : exploded ? (
+          <p className="knee-model__mode-note">Parts are separated to show how the assembly fits together.</p>
+        ) : (
+          <label className="knee-model__range">
+            <span>Knee angle <output>{angle}°</output></span>
+            <input type="range" min="0" max="85" value={angle} onChange={(event) => setAngle(Number(event.target.value))} aria-label="Knee angle" aria-valuetext={angle === 1 ? '1 degree' : angle + ' degrees'} />
+            {rotary && <small className="knee-model__example">Motor travel from 0°: {travel} turns</small>}
+          </label>
+        )}
+        <div className="knee-model__parts" role="group" aria-label="Select a component">
+          {(Object.keys(parts) as Part[]).map((id) => (
+            <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>{parts[id]?.name}</button>
+          ))}
         </div>
-        <div className="knee-model__controls">
-          {rotary && <p className="knee-model__clue">{rotary.clue}{!exploded && ' The output flange is shown as an outline to reveal the transmission.'}</p>}
-          {comparison ? (
-            <p className="knee-model__example">Motor travel from 0°: <strong>{((rotary?.ratio ?? 0) * angle / 360).toFixed(2)} turns</strong></p>
-          ) : exploded ? (
-            <p className="knee-model__mode-note">Parts are separated to show how the assembly fits together.</p>
-          ) : (
-            <label className="knee-model__range">
-              <span>Knee angle <output>{angle}°</output></span>
-              <input type="range" min="0" max="85" value={angle} onChange={(event) => setAngle(Number(event.target.value))} aria-label="Knee angle" aria-valuetext={angle + ' degrees'} />
-              {rotary && <small className="knee-model__example">Motor travel from 0°: {(rotary.ratio * angle / 360).toFixed(2)} turns</small>}
-            </label>
-          )}
-          <div className="knee-model__parts" role="group" aria-label="Select a component">
-            {(Object.keys(parts) as Part[]).map((id) => (
-              <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>{parts[id]?.name}</button>
-            ))}
-          </div>
-          <div className="knee-model__detail" aria-live="polite">
-            <strong>{info.name}</strong>
-            <p>{info.description}</p>
-            {source && <a href={source.url} target="_blank" rel="noreferrer">Related reference: {source.publisher}</a>}
-          </div>
+        <div className="knee-model__detail" aria-live="polite">
+          <strong>{info.name}</strong>
+          <p>{info.description}</p>
+          {source && <a href={source.url} target="_blank" rel="noreferrer">Related reference: {source.publisher}</a>}
         </div>
       </div>
-    </SceneBoundary>
+    </div>
   );
 }

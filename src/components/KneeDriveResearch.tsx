@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   commercialSolutions,
   kneeArchitectures,
@@ -54,7 +55,7 @@ function EvidenceBadge({ status }: { status: EvidenceStatus }) {
 }
 
 function MissingMetric() {
-  return <span className="knee-missing" title="The manufacturer has not published a comparable value">Not published</span>;
+  return <span className="knee-missing" title="No comparable value is recorded in this dataset">Not recorded</span>;
 }
 
 function SourceLinks({ ids }: { ids: string[] }) {
@@ -73,40 +74,10 @@ function SourceLinks({ ids }: { ids: string[] }) {
   );
 }
 
-function ArchitectureDiagram({ active }: { active: KneeArchitectureId }) {
-  const isLinear = active === 'linear-linkage';
-  const description = isLinear
-    ? 'Illustrative knee drive. The motor and screw attach to the thigh. The rod pushes or pulls a lever fixed to the shank, turning it about the knee pivot.'
-    : 'Illustrative knee-drive diagram';
-
-  return (
-    <div className={`knee-diagram knee-diagram--${active}`} role="img" aria-label={description}>
-      <div className="knee-diagram__leg knee-diagram__leg--upper"><span>thigh</span></div>
-      <div className="knee-diagram__joint">
-        <span className="knee-diagram__joint-ring" />
-        <span className="knee-diagram__joint-label">knee</span>
-      </div>
-      <div className="knee-diagram__leg knee-diagram__leg--lower"><span>shank</span></div>
-      {isLinear ? (
-        <>
-          <div className="knee-diagram__lever" />
-          <div className="knee-diagram__linear"><span className="knee-diagram__screw-body" /></div>
-          <span className="knee-diagram__label knee-diagram__label--screw">Motor + screw</span>
-          <span className="knee-diagram__label knee-diagram__label--lever">Lever</span>
-        </>
-      ) : (
-        <div className="knee-diagram__rotary">
-          <span>{active === 'qdd' ? 'motor + low i' : 'motor + high i'}</span>
-        </div>
-      )}
-      <span className="knee-diagram__caption">Illustrative knee mechanism</span>
-    </div>
-  );
-}
+const loadingAssembly = <div className="knee-loading" role="status">Loading assembly…</div>;
 
 function OverviewSection() {
   const [diagramArchitecture, setDiagramArchitecture] = useState<KneeArchitectureId>('linear-linkage');
-  const diagram = <ArchitectureDiagram active={diagramArchitecture} />;
 
   return (
     <div className="knee-section-grid">
@@ -141,8 +112,8 @@ function OverviewSection() {
             </button>
           ))}
         </div>
-        <Suspense fallback={diagram}>
-          <KneeAssemblyModel key={diagramArchitecture} architecture={diagramArchitecture} fallback={diagram} />
+        <Suspense fallback={loadingAssembly}>
+          <KneeAssemblyModel key={diagramArchitecture} architecture={diagramArchitecture} />
         </Suspense>
       </section>
 
@@ -226,6 +197,7 @@ function RotaryComparison() {
   const [angle, setAngle] = useState(60);
   const [exploded, setExploded] = useState(false);
   const comparison = { angle, exploded };
+  const manual = kneeSources.find((source) => source.id === 'src-harmonic-fha-mini')!;
 
   return (
     <div className="knee-panel knee-panel--full">
@@ -234,21 +206,20 @@ function RotaryComparison() {
       <div className="knee-compare-controls">
         <label>
           Shared knee angle <output>{angle}°</output>
-          <input type="range" min="0" max="85" value={angle} disabled={exploded} onChange={(event) => setAngle(Number(event.target.value))} aria-label="Shared knee angle" aria-valuetext={angle + ' degrees'} />
+          <input type="range" min="0" max="85" value={angle} disabled={exploded} onChange={(event) => setAngle(Number(event.target.value))} aria-label="Shared knee angle" aria-valuetext={angle === 1 ? '1 degree' : angle + ' degrees'} />
         </label>
         <div className="knee-compare-switch" role="group" aria-label="View for both models">
           <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}>Motion</button>
           <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}>Exploded view</button>
         </div>
       </div>
-      {exploded && <p className="knee-compare-note">Both assemblies are held at 35° for inspection. The motor travel values refer to the selected comparison angle.</p>}
+      {exploded && <p className="knee-compare-note">Both assemblies are separated at {angle}°. Switch to Motion to change the angle.</p>}
       <div className="knee-compare-models">
         {(['high-ratio-rotary', 'qdd'] as const).map((architecture) => {
-          const diagram = <ArchitectureDiagram active={architecture} />;
           return (
             <div key={architecture} className="knee-compare-model">
-              <Suspense fallback={diagram}>
-                <KneeAssemblyModel architecture={architecture} fallback={diagram} comparison={comparison} />
+              <Suspense fallback={loadingAssembly}>
+                <KneeAssemblyModel architecture={architecture} comparison={comparison} />
               </Suspense>
             </div>
           );
@@ -256,10 +227,9 @@ function RotaryComparison() {
       </div>
       <section className="knee-compare-reference" aria-labelledby="fha-reference">
         <h3 id="fha-reference">Commercial example: Harmonic Drive FHA-14C</h3>
-        <p>With the 50:1 reduction and 24 V DC supply, the manufacturer lists 18 N·m maximum torque and 120 rpm maximum output speed as separate limits. The 3D assembly above illustrates the architecture.</p>
+        <p>With the 50:1 reduction and 24 V DC supply, the manufacturer lists 18 N·m maximum torque and 120 rpm maximum output speed as separate limits. The assembly above illustrates the architecture.</p>
         <div className="knee-inline-sources">
-          <a href="https://www.harmonicdrive.net/_hd/content/documents/FHA_MINI.pdf#page=8" target="_blank" rel="noreferrer">FHA-C Mini manual, 24 V ratings</a>
-          <a href="https://www.harmonicdrive.net/downloads/stp-files/fha-mini-actuator" target="_blank" rel="noreferrer">Manufacturer STEP downloads</a>
+          <a href={manual.url} target="_blank" rel="noreferrer">FHA-C Mini manual · 24 V ratings in section 1-4-2 (PDF)</a>
         </div>
       </section>
     </div>
@@ -307,14 +277,15 @@ function ArchitecturesSection() {
 
       <div className="knee-panel knee-panel--full">
         <div className="knee-panel__heading-row">
-          <div><div className="knee-panel__eyebrow">8 commercial references</div><h2>Catalog products</h2></div>
-          <div className="knee-filter-row" aria-label="Architecture filter">
+          <div><div className="knee-panel__eyebrow" aria-live="polite">{visibleProducts.length} of {commercialSolutions.length} commercial references</div><h2>Catalog products</h2></div>
+          <div className="knee-filter-row" role="group" aria-label="Architecture filter">
             {kneeArchitectures.map((architecture) => (
               <button
                 key={architecture.id}
                 type="button"
                 className={selected.has(architecture.id) ? 'is-active' : ''}
                 onClick={() => toggleArchitecture(architecture.id)}
+                disabled={selected.size === 1 && selected.has(architecture.id)}
                 aria-pressed={selected.has(architecture.id)}
               >
                 <span style={{ background: architectureColors[architecture.id] }} />{architecture.shortName}
@@ -460,14 +431,12 @@ function SourcesSection() {
 }
 
 export default function KneeDriveResearch() {
-  const [activeSection, setActiveSection] = useState<SectionId>(() => {
-    const hash = window.location.hash.replace('#', '') as SectionId;
-    return sections.some((section) => section.id === hash) ? hash : 'overview';
-  });
+  const { hash, search } = useLocation();
+  const navigate = useNavigate();
+  const activeSection = sections.find((section) => section.id === hash.slice(1))?.id ?? 'overview';
 
   const selectSection = (section: SectionId) => {
-    setActiveSection(section);
-    window.history.replaceState({}, '', `${window.location.pathname}#${section}`);
+    if (section !== activeSection) navigate({ search, hash: section });
   };
 
   return (
@@ -483,7 +452,7 @@ export default function KneeDriveResearch() {
           </div>
         </div>
         <div className="knee-hero__stats" aria-label="Research coverage">
-          <div><strong>3</strong><span>architectures</span></div>
+          <div><strong>{kneeArchitectures.length}</strong><span>architectures</span></div>
           <div><strong>{commercialSolutions.length}</strong><span>commercial references</span></div>
           <div><strong>{researchDevelopments.length}</strong><span>research examples</span></div>
           <div><strong>{kneeSources.length}</strong><span>primary sources</span></div>
@@ -492,7 +461,7 @@ export default function KneeDriveResearch() {
 
       <nav className="knee-section-nav" aria-label="Research sections">
         {sections.map((section) => (
-          <button key={section.id} type="button" className={activeSection === section.id ? 'is-active' : ''} onClick={() => selectSection(section.id)}>
+          <button key={section.id} type="button" aria-current={activeSection === section.id ? 'location' : undefined} className={activeSection === section.id ? 'is-active' : ''} onClick={() => selectSection(section.id)}>
             {section.label}
           </button>
         ))}

@@ -28,6 +28,6 @@ Versions are locked in `pnpm-lock.yaml`. The authoritative license text is the `
 
 ## Models and media
 
-The knee-drive MVP adds no external image, video, or 3D asset. Its mechanism views use original procedural Three.js models and CSS/HTML fallback geometry. The FHA-14C manufacturer CAD downloads are linked as references.
+The knee-drive MVP adds no external image, video, or 3D asset. Its mechanism views use original procedural Three.js models and original SVG fallback diagrams. The FHA-14C manual and Ewellix CASM catalogue are linked from distributor-hosted copies. No vendor CAD or PDF files are bundled. The previous STEP URL returned HTTP 404 on 2026-12-19 and was removed.
 
 Existing files under `public/models`, `public/shop`, and `public/videos` predate this work. Their complete provenance is not documented in the repository and must be cleared before reuse outside the original project.
