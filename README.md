@@ -4,6 +4,8 @@ Interactive supply chain intelligence platform for the humanoid robotics industr
 
 **Live at [humanoids.fyi](https://www.humanoids.fyi)**
 
+Fork development: see the [living project status and roadmap](docs/PROJECT_STATUS.md) for current knee-drive work, verification, and the next actions.
+
 ![Humanoid Atlas](public/atlas_v2.JPG)
 
 ## Features

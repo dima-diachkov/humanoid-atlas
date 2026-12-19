@@ -1,0 +1,118 @@
+# Humanoid Atlas — Project status and roadmap
+
+Last updated: 2026-12-19. This is the living project record. Update it alongside implementation, tests, research, and releases. Keep the current status concise and retain a dated log of meaningful decisions.
+
+## 1. Product goal and operating decisions
+
+Build an engineering research portal for humanoid robotics. A user can select a body node, understand its function and construction, identify technical limitations, compare candidate architectures, and follow materials, manufacturing processes, suppliers, research, and supporting evidence.
+
+- Conversation with the owner is in Ukrainian. The site, data, and technical documentation are in English.
+- Begin with the knee drive. Establish a reusable research format before expanding to other body nodes.
+- Retain the Atlas React/TypeScript/Vite stack and use React Three Fiber and Three.js for interactive models. The current research route works without AI keys.
+- Engineering illustrations represent generalized assemblies. Product-specific geometry and performance need sources and appropriate usage rights.
+- Preserve the existing MIT license for the upstream code. Track independent third-party asset licenses in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+- Store research data in structured TypeScript for the MVP. Record source URLs, dates, evidence status, conditions, and unknowns. Keep OEM supply claims separate from catalog product availability.
+- Avoid unsupported numerical improvement estimates, price assumptions, or comparisons of peak and continuous ratings. Label any illustrative design values and calculation assumptions.
+- Registration, payments, database migration, automated collection, and public AI requests are outside the current MVP. AI features must degrade gracefully without a key. Any future public AI endpoint needs server-side secrets and usage limits.
+- No paid services or custom domain purchases are authorized for the current phase.
+
+## 2. Source control, environments, and current release
+
+| Item | Recorded state |
+| --- | --- |
+| User fork (`origin`) | [dima-diachkov/humanoid-atlas](https://github.com/dima-diachkov/humanoid-atlas) |
+| Original (`upstream`) | [kingjulio8238/humanoid-atlas](https://github.com/kingjulio8238/humanoid-atlas) |
+| Feature branch | [feature/knee-drive-mvp](https://github.com/dima-diachkov/humanoid-atlas/tree/feature/knee-drive-mvp) |
+| Initial upstream commit | `be296cea851bec508c0974b36a69426f9044eb0d` |
+| Latest application commit checked on 2026-12-19 | `4869e63` — shared-angle comparison. Local branch and remote-tracking branch matched at the start of this documentation update. |
+| Local development | `pnpm dev`, then http://127.0.0.1:5173/research/knee-drive |
+| Vercel project | `humanoid-atlas-knee-preview` |
+| Latest confirmed deployment (2026-12-07) | [Protected staging preview](https://humanoid-atlas-knee-preview-ms6pep35x-dimadiachkovs-projects.vercel.app/research/knee-drive#architectures) — built from `4869e63`, Vercel reported READY and required authentication (HTTP 302 to login). |
+| Production merge | Pending. The application feature is still on its feature branch. |
+
+The staging deployment was manually initiated from the GitHub commit. Automatic Git-to-Vercel deployment has not been verified. Re-check remote state and deployment status before changing or reporting them. Do not expose private preview content or purchase services during routine builds.
+
+## 3. Implemented functionality
+
+| Area | State |
+| --- | --- |
+| Research navigation and leg entry point | Implemented |
+| Knee function, challenges, architecture comparison, materials, companies/research, and sources | Implemented in English |
+| Data set | 3 candidate architectures, 8 commercial references, 5 research examples, 14 structured primary sources |
+| Architecture models | High ratio (strain-wave), QDD (planetary), and linear linkage. Original procedural Three.js assemblies with orbit/zoom, Motion, and Exploded view. |
+| Component inspection | Click/select representative assembly components, read descriptions, follow source links. |
+| Rotary comparison | Side-by-side models, shared 0–85° angle, synchronized mode, motor travel readouts. Example ratios 50:1 and 4:1 are illustrative. |
+| Commercial example | FHA-14C 50:1, 24 V DC, with manufacturer manual and STEP download page. Vendor CAD is currently linked, and importing it into a model is pending. |
+| Guided research route | How can we reduce knee-drive mass? Qualitative approaches, compromises, and dependencies. |
+| Data integrity | Tests cover unique IDs, resolution of relationships and sources, and the intended sample size. |
+| Licenses | MIT notice preserved, third-party notices and website licenses route provided. |
+
+Important code and evidence locations:
+
+- `src/components/KneeDriveResearch.tsx` — route, comparison, and research UI.
+- `src/components/KneeAssemblyModel.tsx` and corresponding CSS — motion, selection, and procedural 3D assembly rendering.
+- `src/data/kneeDrive.ts` and `src/data/kneeDrive.test.ts` — research data and integrity checks.
+- [Knee-drive MVP](knee-drive-mvp.md) — historical repository audit and implementation details.
+- [Third-party notices](../THIRD_PARTY_NOTICES.md) — license metadata and unresolved legacy asset provenance.
+
+## 4. Verification and open issues
+
+| Check | Last recorded result | Next action |
+| --- | --- | --- |
+| Production build | Passed on 2026-12-07, with existing large-bundle warning | Repeat for each code release |
+| Unit/integrity tests | 77 passed on 2026-12-07 | Repeat for each code release |
+| Lint | Relevant changed files passed. Baseline full-repository lint had 31 errors and 9 warnings. | Keep new files clean and avoid unrelated refactors |
+| Single assembly browser QA | Three models, angle controls, exploded views, and component cards tested earlier | Recheck after viewer changes |
+| Latest comparison browser QA | Desktop/mobile interaction verification pending. Browser tool failed before final visual checks. | Verify shared angle/mode, component selection, card links, layout and fallback |
+| Staging preview protection | Confirmed 2026-12-07 | Recheck access after any deployment settings change |
+| Inherited media | Full provenance and reuse rights under `public/models`, `public/shop`, and `public/videos` remain undocumented | Inventory and verify assets used in a public release, or replace/exclude unverified assets |
+| CAD assets | Manufacturer STEP source linked. Redistribution rights and in-browser asset integration still need checking | Verify terms for the selected file and retain notices |
+| Engineering performance data | Comparable load-cycle measurements, service-life data, cooling conditions, and consistent efficiency maps remain incomplete | Define a common test envelope and clearly expose missing inputs |
+
+Vercel initially classified two attempts as production. One was removed and one canceled. A later protected staging deployment succeeded with authentication applied to all project addresses.
+
+## 5. Prioritized roadmap
+
+### Phase 1 — Close and verify the current knee MVP
+
+- [x] Maintain a live project record in this repository.
+- [x] Build the three generalized models and add shared-angle rotary comparison.
+- [x] Push the feature to the user fork and create a protected Vercel staging deployment.
+- [ ] Re-establish browser access and verify the deployed route on desktop and mobile, including the shared slider, mode switches, source links, navigation, rendering fallback, and existing Atlas views.
+- [ ] Review inherited asset provenance and release readiness. Record what can be published and handle remaining uncertain assets.
+- [ ] Merge the verified feature into the user's `main` when release checks are satisfied. Confirm the Git result and deployment behavior.
+
+### Phase 2 — Engineering-detail models and source traceability
+
+- [ ] Select one well-documented real drive component, starting with the FHA-14C or another model with clear CAD reuse terms.
+- [ ] Verify manufacturer's STEP file, dimensions, and datasheet against the exact product variant. Record original source, license/permission, and any modifications.
+- [ ] Prepare a web-friendly GLB with distinct named parts where available, materials, and selectable hotspots. Integrate with the current viewer and verify performance and appearance.
+- [ ] Link each visualized component to the structured evidence, material/process records, and documentation. Clearly indicate internal construction that is illustrative.
+
+### Phase 3 — Knee engineering calculator
+
+- [ ] Define a reference scenario with explicitly editable robot mass, leg geometry, load case, range of motion, desired speed, voltage, and cooling assumptions.
+- [ ] Establish a common comparison method for output torque and speed, RMS/peak load, transmission ratio, efficiency, actuator/structure mass, and energy. Use experimentally supported values or explicit assumptions.
+- [ ] Implement the calculator with units, input validation, equations, and documented limits. Show unknown inputs and avoid misleading rankings.
+- [ ] Validate representative cases, edge conditions, and results against primary sources and tests. Connect the result to architecture comparison without conflating unlike datasheet ratings.
+
+### Phase 4 — Extend to more body nodes
+
+- [ ] Reuse the knee research structure for hip, ankle, shoulder, and hand.
+- [ ] Extend the interactive map from humanoid functions to parts, alternative designs, materials, processes, companies, and research.
+- [ ] Evaluate whether the expanded dataset warrants API/database migration and authenticated features.
+
+## 6. Working protocol
+
+At the start of a task, read this file and inspect the actual Git status. At the end of material work, update implementation statuses, verification results, decisions, blockers, relevant links/commits, and the next concrete action. Keep checkboxes accurate, and retain relevant dates. Work can proceed on independent tasks while a dependent test or external access is blocked.
+
+Release changes as logical commits in the user fork. Validate locally with `pnpm build`, `pnpm exec vitest run`, relevant ESLint, and browser checks when UI changes. Before claiming deployment or a merge, verify the external outcome. Keep secrets in server-side environment configuration.
+
+## 7. Decision and progress history
+
+| Date | Milestone |
+| --- | --- |
+| 2026-12-05 | Cloned and audited upstream, retained MIT, implemented the initial knee research route and 77-test data validation baseline. |
+| 2026-12-06 | Switched to English-only UI, created procedural interactive 3D assemblies, then exposed the differences between strain-wave and planetary drives. |
+| 2026-12-07 | Created and configured the owner's GitHub fork, pushed the feature branch, added synchronized rotary comparison and the FHA-14C reference, and produced protected staging deployment. |
+| 2026-12-19 | Owner requested a living file for facts, decisions, and plans. Recorded the current state and added repository instructions to keep it updated. |

@@ -58,11 +58,11 @@ If the system pnpm cannot read lockfile version 9, use a current pnpm release th
 4. Optionally add the existing Upstash variables from `.env.example` for counters.
 5. Deploy a preview and verify `/research/knee-drive`, source links, mobile layout, and existing Atlas routes.
 
-The knee-drive research route is fully static and works without AI keys. No preview deployment was created during the local implementation.
+The knee-drive research route is fully static and works without AI keys. The initial local implementation preceded the protected Vercel staging deployment on 2026-12-07. See [Project status](PROJECT_STATUS.md) for current deployment and verification state.
 
 ## Asset provenance
 
-The new knee-drive route uses an original CSS/HTML mechanism diagram and no new external media. Provenance for pre-existing files in `public/models`, `public/shop`, and `public/videos` is not fully documented in the upstream repository; it remains a release-clearance gap.
+The knee-drive route uses original procedural Three.js models and CSS/HTML fallback diagrams with no new external media. Provenance for pre-existing files in `public/models`, `public/shop`, and `public/videos` is not fully documented in the upstream repository; it remains a release-clearance gap.
 
 ## Recommended next stage
 

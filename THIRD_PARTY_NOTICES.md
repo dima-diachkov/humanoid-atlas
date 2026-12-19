@@ -28,6 +28,6 @@ Versions are locked in `pnpm-lock.yaml`. The authoritative license text is the `
 
 ## Models and media
 
-The knee-drive MVP adds no external image, video, or 3D asset. Its mechanism view is original CSS/HTML geometry.
+The knee-drive MVP adds no external image, video, or 3D asset. Its mechanism views use original procedural Three.js models and CSS/HTML fallback geometry. The FHA-14C manufacturer CAD downloads are linked as references.
 
 Existing files under `public/models`, `public/shop`, and `public/videos` predate this work. Their complete provenance is not documented in the repository and must be cleared before reuse outside the original project.
