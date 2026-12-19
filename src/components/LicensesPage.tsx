@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import atlasLicense from '../../LICENSE?raw';
 
 const runtimeLicenses = [
   ['@clerk/clerk-react', 'MIT'],
@@ -32,9 +33,12 @@ export default function LicensesPage({ onBack }: { onBack: () => void }) {
         <p style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Legal / dependencies</p>
         <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: 'clamp(2rem, 6vw, 4rem)', margin: '0.5rem 0 1rem' }}>Third-party licenses</h1>
         <p style={{ color: 'var(--text-dim)', lineHeight: 1.7, maxWidth: 720 }}>
-          Humanoid Atlas source code remains under its existing MIT License. Dependencies and media retain their own licenses;
-          nothing on this page relicenses third-party work.
+          Humanoid Atlas source code is available under the MIT License. Dependencies and media retain their own licenses.
         </p>
+        <details>
+          <summary>Humanoid Atlas · MIT License</summary>
+          <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{atlasLicense}</pre>
+        </details>
 
         <section style={{ marginTop: '3rem' }}>
           <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', marginBottom: '1rem' }}>Runtime packages</h2>
@@ -50,9 +54,17 @@ export default function LicensesPage({ onBack }: { onBack: () => void }) {
         <section style={{ marginTop: '3rem', color: 'var(--text-dim)', lineHeight: 1.7 }}>
           <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: 'var(--text)', marginBottom: '0.8rem' }}>Models and media</h2>
           <p>
-            The knee-drive MVP adds no external image, video or 3D asset. Its mechanism view is original CSS/HTML geometry.
-            Existing files under <code>public/models</code>, <code>public/shop</code> and <code>public/videos</code> predate this work;
-            their complete provenance is not documented in the repository and must be cleared before reuse outside the original project.
+            The knee drive uses original procedural Three.js assemblies and SVG diagrams.
+            No manufacturer CAD files are used to render those assemblies.
+          </p>
+          <p>
+            The left and right hand models match the{' '}
+            <a href="https://github.com/immersive-web/webxr-input-profiles/tree/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand">WebXR generic hand assets</a>.
+            Copyright (c) 2019 Amazon. <a href="/models/WebXR-LICENSE.txt">Full MIT notice</a>.
+          </p>
+          <p>
+            The legacy point clouds and HPJM STEP drawings have separate provenance.
+            Permission to redistribute them through this fork has not been verified.
           </p>
         </section>
 

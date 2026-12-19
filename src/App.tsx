@@ -17,8 +17,8 @@ import KneeDriveResearch from './components/KneeDriveResearch';
 import LicensesPage from './components/LicensesPage';
 import './App.css';
 
-// Start fetching the skeleton model immediately on module load
-preloadPLY('/models/skeleton.ply');
+// The standalone research route uses procedural geometry only.
+if (window.location.pathname === '/') preloadPLY('/models/skeleton.ply');
 
 type TabGroup = 'overview' | 'industry' | 'research' | 'shop' | 'arena' | 'hardware' | 'software' | 'hri' | 'cli' | 'api';
 

@@ -73,7 +73,7 @@ The knee-drive research route is fully static and works without AI keys. The ini
 
 ## Asset provenance
 
-The knee-drive route uses original procedural Three.js models and interactive SVG fallback diagrams with no new external media. Provenance for pre-existing files in `public/models`, `public/shop`, and `public/videos` is not fully documented in the upstream repository; it remains a release-clearance gap.
+The knee-drive route uses original procedural Three.js models and interactive SVG fallback diagrams with no new external media. The [inherited asset audit](ASSET_RIGHTS.md) covers 30 existing 3D files. Run `pnpm check:3d` after building to see the unresolved files. The full site remains on hold for public release.
 
 ## Recommended next stage
 

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "check:3d": "node tools/check-3d-rights.mjs",
     "build:data": "tsup src/data/index.ts --format esm,cjs --dts --out-dir dist/data --clean --tsconfig tsconfig.data.json",
     "lint": "eslint .",
     "preview": "vite preview"
