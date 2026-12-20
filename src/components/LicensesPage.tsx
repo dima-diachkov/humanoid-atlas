@@ -58,6 +58,11 @@ export default function LicensesPage({ onBack }: { onBack: () => void }) {
             No manufacturer CAD files are used to render those assemblies.
           </p>
           <p>
+            The Berkeley Humanoid Lite V2 knee uses three simplified meshes from{' '}
+            <a href="https://github.com/berkeley-humanoids/lite_description/tree/adfa06d0a9eedae8fef732f78dcd4a36b15d8f21">lite_description</a>.
+            Copyright 2026 -T.K.-. Converted to GLB, reoriented and recolored. <a href="/models/Lite-LICENSE.txt">Full MIT notice</a>.
+          </p>
+          <p>
             The left and right hand models match the{' '}
             <a href="https://github.com/immersive-web/webxr-input-profiles/tree/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand">WebXR generic hand assets</a>.
             Copyright (c) 2019 Amazon. <a href="/models/WebXR-LICENSE.txt">Full MIT notice</a>.

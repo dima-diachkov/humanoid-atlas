@@ -1,3 +1,5 @@
+import { liteFolder, liteUrdf } from './liteKnee';
+
 export type EvidenceStatus = 'confirmed' | 'manufacturer-claim' | 'research-result' | 'hypothesis';
 
 export type KneeArchitectureId = 'high-ratio-rotary' | 'qdd' | 'linear-linkage';
@@ -108,6 +110,16 @@ export interface MassReductionPath {
 const verifiedAt = '2026-12-05';
 
 export const kneeSources: EvidenceSource[] = [
+  {
+    id: 'src-lite-cad', title: 'Berkeley Humanoid Lite V2 · lite CAD export',
+    publisher: 'Berkeley Humanoids', kind: 'repository', lastVerified: '2026-12-20',
+    url: liteFolder, note: 'Onshape simulation export, visual STL meshes and generator settings.',
+  },
+  {
+    id: 'src-lite-urdf', title: 'Berkeley Humanoid Lite V2 · joint and link definitions',
+    publisher: 'Berkeley Humanoids', kind: 'repository', lastVerified: '2026-12-20',
+    url: liteUrdf, note: 'Joint origins, pitch axis, motion limits and link masses for the lite variant.',
+  },
   {
     id: 'src-cubemars-ak80-9',
     title: 'AK80-9 V3.0 Robotic Actuator',

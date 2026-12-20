@@ -28,7 +28,9 @@ Versions are locked in `pnpm-lock.yaml`. The authoritative license text is the `
 
 ## Models and media
 
-The knee-drive MVP adds no external image, video, or 3D asset. Its mechanism views use original procedural Three.js models and original SVG fallback diagrams. The FHA-14C manual and Ewellix CASM catalogue are linked from distributor-hosted copies. No vendor CAD or PDF files are bundled. The previous STEP URL returned HTTP 404 on 2026-12-19 and was removed.
+The Berkeley Humanoid Lite V2 left knee in [lite-v2-left-knee.glb](public/models/lite-v2-left-knee.glb) derives from the [lite robot description](https://github.com/berkeley-humanoids/lite_description/tree/adfa06d0a9eedae8fef732f78dcd4a36b15d8f21/lite_description/robots/lite). Copyright 2026 -T.K.-. Preserve the [complete MIT notice](public/models/Lite-LICENSE.txt), also embedded in the GLB scene. The importer transforms three STL visual meshes into knee coordinates, computes normals, indexes vertices, colors the links and packages them in GLB. See [source and conversion details](docs/lite-knee.md).
+
+The three architecture views use original procedural Three.js models and original SVG fallback diagrams. The FHA-14C manual and Ewellix CASM catalogue are linked from distributor-hosted copies. No vendor CAD or PDF files are bundled. The previous STEP URL returned HTTP 404 on 2026-12-19 and was removed.
 
 The two WebXR hand GLBs match the generic-hand assets. Copyright (c) 2019 Amazon. Preserve the [complete MIT notice](public/models/WebXR-LICENSE.txt) with the models.
 

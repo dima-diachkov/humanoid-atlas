@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   commercialSolutions,
   kneeArchitectures,
@@ -15,12 +15,14 @@ import {
 } from '../data/kneeDrive';
 import './KneeDriveResearch.css';
 
+const KneeCadViewer = lazy(() => import('./KneeCadViewer'));
 const KneeAssemblyModel = lazy(() => import('./KneeAssemblyModel'));
 
-type SectionId = 'overview' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
+type SectionId = 'overview' | 'cad' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
 
 const sections: { id: SectionId; label: string }[] = [
   { id: 'overview', label: 'Function and design' },
+  { id: 'cad', label: 'CAD model' },
   { id: 'problems', label: 'Challenges' },
   { id: 'architectures', label: 'Compare' },
   { id: 'materials', label: 'Materials' },
@@ -251,6 +253,7 @@ function ArchitecturesSection() {
 
   return (
     <section className="knee-section-grid">
+      <div className="knee-cad-entry">Explore a real joint <Link to="#cad">Berkeley Humanoid Lite V2 →</Link></div>
       <RotaryComparison />
       <div className="knee-panel knee-panel--full">
         <div className="knee-panel__eyebrow">Three candidate architectures</div>
@@ -407,7 +410,7 @@ function SourcesSection() {
     <section className="knee-section-grid">
       <div className="knee-panel knee-panel--full">
         <div className="knee-panel__heading-row">
-          <div><div className="knee-panel__eyebrow">Verified December 5, 2026</div><h2>Sources and evidence status</h2></div>
+          <div><div className="knee-panel__eyebrow">Primary references</div><h2>Sources and evidence status</h2></div>
           <div className="knee-legend"><EvidenceBadge status="confirmed" /><EvidenceBadge status="manufacturer-claim" /><EvidenceBadge status="research-result" /><EvidenceBadge status="hypothesis" /></div>
         </div>
         <p className="knee-panel__intro">Sources include manufacturer documentation, research papers, and official repositories. Each entry gives its verification date and publication date when known.</p>
@@ -440,8 +443,8 @@ export default function KneeDriveResearch() {
   };
 
   return (
-    <div className="knee-research">
-      <div className="knee-hero">
+    <div className="knee-research" key={activeSection === 'cad' ? 'cad' : 'research'}>
+      {activeSection !== 'cad' && <div className="knee-hero">
         <div className="knee-hero__copy">
           <span className="knee-hero__kicker">Research route 01 / hardware</span>
           <h1>Knee joint drive</h1>
@@ -457,7 +460,7 @@ export default function KneeDriveResearch() {
           <div><strong>{researchDevelopments.length}</strong><span>research examples</span></div>
           <div><strong>{kneeSources.length}</strong><span>primary sources</span></div>
         </div>
-      </div>
+      </div>}
 
       <nav className="knee-section-nav" aria-label="Research sections">
         {sections.map((section) => (
@@ -468,6 +471,7 @@ export default function KneeDriveResearch() {
       </nav>
 
       <div className="knee-content" aria-live="polite">
+        {activeSection === 'cad' && <Suspense fallback={loadingAssembly}><KneeCadViewer /></Suspense>}
         {activeSection === 'overview' && <OverviewSection />}
         {activeSection === 'problems' && <ProblemsSection />}
         {activeSection === 'architectures' && <ArchitecturesSection />}

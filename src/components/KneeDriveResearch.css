@@ -334,3 +334,14 @@
 @media (max-width: 740px) {
   .knee-compare-models { grid-template-columns: minmax(0, 1fr); }
 }
+
+.knee-cad-entry {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  font: .9rem 'Share Tech Mono', monospace;
+  color: var(--knee-muted);
+}
+.knee-cad-entry a { color: #23665f; text-decoration: underline; text-underline-offset: 3px; }

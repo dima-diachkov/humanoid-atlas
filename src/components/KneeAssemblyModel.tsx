@@ -1,4 +1,6 @@
-import { Component, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState } from 'react';
+import { canRender3D } from './webGLSupport';
+import SceneBoundary from './SceneBoundary';
 import { Canvas, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Quaternion, Shape, Vector3 } from 'three';
@@ -29,18 +31,6 @@ const qddParts = {
 } as const;
 
 const architectureParts = { 'linear-linkage': linearParts, 'high-ratio-rotary': highRatioParts, qdd: qddParts };
-function supportsWebGL() {
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(gl);
-  } catch {
-    return false;
-  }
-}
-
-const canRender3D = supportsWebGL();
-
 type Part = keyof typeof linearParts | keyof typeof highRatioParts;
 type PartInfo = { name: string; description: string; source: string };
 type Point = [number, number, number];
@@ -278,18 +268,6 @@ function RotaryAssembly({ angle, exploded, selected, onSelect, qdd }: AssemblyPr
       </group>
     </group>
   );
-}
-
-class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
 }
 
 export default function KneeAssemblyModel({ architecture, comparison }: {

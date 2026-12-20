@@ -4,6 +4,10 @@ Reviewed 2026-12-19 against [upstream be296ce](https://github.com/kingjulio8238/
 
 **Public release of the complete Atlas build is on hold.** The two WebXR hand files have a verified license. Permission to distribute the 14 PLYs and 14 STEP files through this fork remains unconfirmed. The [Atlas MIT notice](../LICENSE) covers the project software and associated documentation. We found no evidence that the upstream maintainer can relicense those third-party assets.
 
+## New model reviewed 2026-12-20
+
+The [Lite V2 knee](lite-knee.md) is a separate MIT-licensed CAD export. The full build now contains 31 standalone 3D assets, with three cleared and the same 28 on hold. The checker verifies the exact GLB and license separately from the WebXR notices.
+
 ## Evidence by group
 
 | Files under public/ | Count | Evidence | Release decision |
@@ -53,5 +57,5 @@ The variants are `HPJM-RE{size}-PRO.step` for sizes 30-40, 40-52, 50-60, 50-70, 
 
 1. Keep the staging project protected. The procedural knee models and SVG diagrams use no vendor mesh. Direct entry to the knee route no longer preloads the legacy skeleton. Vite still copies the entire public directory, including unused models, into the full build.
 2. Before public release, obtain evidence covering public hosting, browser delivery, modifications and intended commercial use, or exclude or replace each held asset and its references. Preserve local working files. Review the existing fork and earlier deployment copies separately. Changes to a new build do not remove Git history.
-3. Build and run `pnpm check:3d` against `dist`. To inspect another built site, run `node tools/check-3d-rights.mjs <directory>`. The manual check returns a nonzero exit code for unrecognized 3D files, changed hand models or a missing/changed notice. Add approvals with pinned evidence and exact digests. This command does not change hosting settings or automatically block deployments.
+3. Build and run `pnpm check:3d` against `dist`. To inspect another built site, run `node tools/check-3d-rights.mjs <directory>`. The manual check returns a nonzero exit code for unrecognized 3D files, changed models or a missing/changed notice. Add approvals with pinned evidence and exact digests. This command does not change hosting settings or automatically block deployments.
 4. Review other media separately. The audit covers standalone 3D files, excluding the 41 model images, 49 shop images, 14 shop PDFs, 2 shop videos and poster under `videos`, 3 demo videos, branding, embedded data and remote content.

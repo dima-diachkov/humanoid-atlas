@@ -18,6 +18,11 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const validNotice = existsSync(notice) &&
   sha256(readFileSync(notice, 'utf8').replaceAll('\r\n', '\n')) ===
     '0ef0c87e8ffdd0681f332dc3b39f284dee2166d1f853fabc3853884fe81a6f30';
+const litePath = 'models/lite-v2-left-knee.glb';
+const liteNotice = join(root, 'models/Lite-LICENSE.txt');
+const validLiteNotice = existsSync(liteNotice) &&
+  sha256(readFileSync(liteNotice, 'utf8').replaceAll('\r\n', '\n')) ===
+    '9876efadd7f64d2ac72dcf0ac8276f7fe5fadf73b6e417897aab663a8909c0ad';
 const assets = readdirSync(root, { recursive: true })
   .map(path => path.split(sep).join('/'))
   .filter(path => /\.(ply|splat|glb|gltf|stp|step|stl|obj|fbx|usdz?|usda|usdc|blend|3mf|dae|iges|igs|urdf)$/i.test(path))
@@ -25,7 +30,11 @@ const assets = readdirSync(root, { recursive: true })
 let blocked = 0;
 for (const path of assets) {
   let reason;
-  if (!hands.has(path)) reason = 'no clearance recorded';
+  if (path === litePath) {
+    if (!validLiteNotice) reason = 'missing or changed Berkeley Lite license';
+    else if (sha256(readFileSync(join(root, path))) !==
+      'dddaeae53029af5f9225ffb78472fe75ce6c630c73c082f5ca07ec709cfc5c34') reason = 'unrecognized knee model';
+  } else if (!hands.has(path)) reason = 'no clearance recorded';
   else if (hands.get(path) !== sha256(readFileSync(join(root, path)))) reason = 'unrecognized model content';
   else if (!validNotice) reason = 'missing or changed WebXR license';
   if (reason) {
