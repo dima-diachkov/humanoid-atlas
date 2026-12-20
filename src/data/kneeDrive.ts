@@ -1,3 +1,4 @@
+import { wolfRefs } from './wolfLoads';
 import { wolfGuide } from './wolfMotion';
 import { wolfPrintFiles, wolfRelease, wolfSpec, wolfStep } from './wolf';
 import { liteFolder, liteUrdf } from './liteKnee';
@@ -113,6 +114,31 @@ const verifiedAt = '2026-12-05';
 
 export const kneeSources: EvidenceSource[] = [
   {
+    id: 'src-wolf-tests', title: 'WOLF V1.2 · reported prototype tests',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20', url: wolfRefs.tests,
+    note: 'Reports prototype output at 10 A and 30 V and a separate peak test. No complete thermal or duty-cycle record.',
+  },
+  {
+    id: 'src-wolf-bearing-update', title: 'WOLF V1.2 · bearing revision and peak test',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20', url: wolfRefs.revision,
+    note: 'Revised upper and lower bearing rings accompany the reported 90 N·m peak. Do not assign this rating to V1.1.',
+  },
+  {
+    id: 'src-wolf-bearing', title: 'Modular bearing · printed races, rollers and cage',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20', url: wolfRefs.bearing,
+    note: 'Crossed roller orientation, split outer ring, assembly and lubrication. No load or service-life rating.',
+  },
+  {
+    id: 'src-wolf-pla', title: 'PolySonic PLA · technical data sheet V5.3',
+    publisher: 'Polymaker', kind: 'manufacturer', lastVerified: '2026-12-20', url: wolfRefs.pla,
+    note: 'ISO 527 tensile coupons and ISO 75 heat deflection data. Part geometry and print settings affect performance.',
+  },
+  {
+    id: 'src-wolf-sharing', title: 'Manufacturing errors and static load sharing in planetary gear sets',
+    publisher: 'Bodas & Kahraman · JSME International Journal', kind: 'paper', lastVerified: '2026-12-20', url: wolfRefs.sharing,
+    note: 'General evidence on load distribution. The study does not supply a WOLF load-sharing factor.',
+  },
+  {
     id: 'src-wolf-stl', title: 'WOLF V1.1 · printable gears and plates',
     publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
     url: wolfPrintFiles, note: 'Independent STL sections confirm 96 teeth on the sun, 24 on each planet section, 156 on each end plate and 144 on each output ring.',
@@ -125,7 +151,7 @@ export const kneeSources: EvidenceSource[] = [
   {
     id: 'src-wolf-guide', title: 'WOLF V1.1 · Actuator Assembly and Usage Guide',
     publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
-    url: wolfGuide, note: 'Steps 5–12 and the mounting guidance support the fixed-plate model. The listed 34:1 differs from the 31.5:1 implied by the STEP teeth.',
+    url: wolfGuide, note: 'Printed pages 4–6 document materials and print settings. Assembly and mounting support the fixed-plate model. The listed 34:1 differs from the 31.5:1 implied by the STEP teeth.',
   },
   {
     id: 'src-wolf-step', title: 'WOLF actuator · AP242 assembly',

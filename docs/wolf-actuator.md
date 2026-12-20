@@ -8,7 +8,42 @@ Anthrobotics identifies [the original STEP upload](https://github.com/Anthroboti
 
 The V1.1 specification lists 34:1, diameter 202.3 mm and height 67 mm. The GLB spans approximately 202.17 × 202.17 × 67 mm. The 0.13 mm diameter discrepancy is unresolved. Use original design data for fit checks. Torque figures in this revision are theoretical or describe V1.0 tests. Motion shows ideal rigid-body kinematics. Physical performance remains unverified.
 
-The versioned parts list specifies printed gears, end plates, housing rings, encoder fixtures and modular bearings, plus an Eaglepower 8318 100 KV motor. The source lists FDM, SLS and CNC as options. Specific grades, process parameters and tolerances for the exported build are unknown. The STEP includes 40 radial elements labeled `cc`. These are visually distinguished as stator blocks. They do not establish winding turns, wire grade or pole count. The encoder board, its sensing magnet and some fastening hardware are absent. The colors, grouping and exploded offsets are inspection aids. Section clips the mesh without generating solid end caps.
+The versioned parts list specifies printed gears, end plates, housing rings, encoder fixtures and modular bearings, plus an Eaglepower 8318 100 KV motor. The source lists FDM, SLS and CNC as options. The V1.1 guide documents the printed build below. The STEP alone does not establish process history or tolerances. The STEP includes 40 radial elements labeled `cc`. These are visually distinguished as stator blocks. They do not establish winding turns, wire grade or pole count. The encoder board, its sensing magnet and some fastening hardware are absent. The colors, grouping and exploded offsets are inspection aids. Section clips the mesh without generating solid end caps.
+
+## Materials and manufacturing
+
+The [V1.1 assembly guide](https://github.com/Anthrobotics/wolf-actuator/blob/776a5654bf2e6fdefbad1ce0f4d88dcaaf1e6dea/WOLF%20Actuator%20Assembly%20and%20Usage%20Guide%20%5BV1.1%5D.pdf) identifies the printer and filament on printed pages 5–6 (PDF pages 7–8). Its BOM and assembly sequence distinguish printed components from purchased hardware. The documented FDM build used a Bambu Lab P1S and Polymaker PolySonic PLA. Layer height was 0.16 mm after a 0.20 mm first layer, with six walls and gyroid infill. The guide specifies random seams and thin tree supports for critical regions. The following percentages are slicer settings, not relative density or a strength multiplier.
+
+| V1.1 group | Process from the guide | Engineering checks to perform |
+| --- | --- | --- |
+| Sun and planets | 50% infill, supplied orientation, PTFE lubrication | Root bending, flank wear, step transitions and load sharing |
+| Toothed rings A and B | 50%, rotate 180°, engage housing notches | Ring distortion, local pressure at notches, uneven row loads |
+| End plates | Default 15%, flip rear, 15 rear and 12 front brass heat-set inserts | Flex, pullout, creep and heat transfer from motor |
+| Outer shells | Default 15%, locating nubs upward, twelve M3 × 35 fasteners | Bearing seat alignment, local crushing and joint slip |
+| Bearings | Print elements separately, guide default 15% unless overridden, alternate rollers and grease races per [bearing assembly](https://github.com/Anthrobotics/modular-bearing) | Race indentation, play, cage rubbing, preload and load distribution |
+| Encoder mounts | Default 15%, flip housing, press-fit magnet in holder | Runout, thermal movement and sensor clearance |
+| Motor assembly | Purchased Eaglepower 8318 100 KV, four M4 × 12 rear screws, four M3 × 10 sun screws | Clamp integrity, balance, magnet retention and winding temperature |
+
+The [Polymaker PolySonic PLA V5.3 data sheet](https://polymaker.com/wp-content/uploads/lana-downloads/PolySonic-PLA-EN_V5.3-TDS.pdf) reports classic-speed ISO 527 tensile strengths of 46.0 MPa XY and 37.3 MPa Z with 0.20 mm layers, and ISO 75 heat deflection of 52 °C at 1.8 MPa. Coupon results cannot establish printed tooth strength, fatigue life or an operating temperature limit. Exact motor metallurgy, insulation, magnet grade, fastener class and production tolerances remain unknown. SLS nylon and machining are alternatives outside the documented print process.
+
+### Load cases and evidence
+
+- The [V1.1 README](https://github.com/Anthrobotics/wolf-actuator/tree/ff5ad5cbe97612c7bc71535dc443d0813a7ca042) places the early ~40.8 N·m at 10 A and 30 V result under V1.0 testing. The [later overview](https://github.com/Anthrobotics/wolf-actuator/blob/776a5654bf2e6fdefbad1ce0f4d88dcaaf1e6dea/README.md#testing) repeats it in a combined account. We use it as an illustrative output demand. The reported electrical values lack the speed, current definition, duration and thermal history needed to determine efficiency or a continuous duty rating.
+- The [V1.2 release](https://github.com/Anthrobotics/wolf-actuator/releases/tag/v1.2) connects a 90 N·m peak to revised bearing rings. Applying that demand to V1.1 geometry is a comparison only. The V1.1 guide labels 80 N·m continuous and 120 N·m peak theoretical. Slider bounds are exploration ranges.
+- The [calculator](../src/data/wolfLoads.ts) takes output torque magnitude T. At steady speed without losses the input magnitude is T/31.5. Because the output reverses, the resisting torque on the gear train and the motor input have the same sign. The plate teeth react T + T/31.5. The opposite stator reaction reduces the net frame torque magnitude to T.
+- For planet center distance a = 62.354 mm, the working radii are a × 96/(96+24), a × 144/(144−24) and a × 156/(156−24). Divide each torque by the corresponding radius in metres. The resulting sums of tangential force magnitudes act at distributed locations around the circumference. They are distinct from radial bearing forces.
+
+| Mesh | Working radius (mm) | Sum at 40.8 N·m (N) | Per planet, 12 sharing (N) | Per planet, 6 sharing (N) |
+| --- | ---: | ---: | ---: | ---: |
+| Sun | 49.883 | 25.97 | 2.16 | 4.33 |
+| Output rings together | 74.825 | 545.27 | 45.44 | 90.88 |
+| Fixed plates together | 73.691 | 571.24 | 47.60 | 95.21 |
+
+Each row of the output pair carries 22.72 N per planet only under an additional equal split. The 12, 6 and 3 planet scenarios are sensitivity cases. [Bodas and Kahraman](https://www.jstage.jst.go.jp/article/jsmec/47/3/47_3_908/_article/-char/en) study how manufacturing errors affect sharing in planetary transmissions. Their work supplies no WOLF-specific coefficient.
+
+The independent bearing model places two simple supports at the roller centers, Z = −14.5 and +36.5 mm. A transverse force F at signed offset e in mm from the midpoint gives A = F/2 − Fe/51, B = F/2 + Fe/51 and M = Fe/1000 N·m. At 100 N and +51 mm, A = −50 N and B = 150 N. A negative reaction points with the load. Actual crossed bearings can also transmit moments. Do not divide reactions by 66 to infer roller loads.
+
+The [tests](../src/data/wolfLoads.test.ts) check torque, force and moment balance, equal sharing, overhung loads, inputs and coverage. A strength study still needs the actual duty cycle, geometric tolerances, contact distribution, tooth root geometry, printed fatigue and creep measurements at service temperature, fastener preload and bearing stiffness. There is no stress, life or safety-factor prediction here.
 
 ## Motion and tooth engagement
 

@@ -1,0 +1,68 @@
+.wolf, .wolf-engineering { scroll-margin-block-start: 112px; }
+.wolf:focus, .wolf-engineering:focus { outline: none; }
+.we-actions, .we-pick, .we-modes, .we-options, .we-share, .we-reactions {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.wolf .we-actions button, .wolf .we-pick button, .wolf .we-jump {
+  color: #23665f; padding: 11px 14px; border: 1px solid #23665f; background: transparent;
+}
+.wolf .we-jump { margin-bottom: 6px; padding-block: 8px; }
+.wolf .we-actions button:hover, .wolf .we-pick button:hover, .wolf .we-jump:hover { background: #e2f0ec; }
+.wolf-engineering { margin-top: 30px; border: 1px solid var(--knee-line); background: var(--knee-card); }
+.we-heading, .we-grid > div, .we-evidence { padding: clamp(16px, 2.2vw, 32px); }
+.we-heading { border-bottom: 1px solid var(--knee-line); }
+.wolf .we-heading h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); }
+.we-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); }
+.we-grid > div { min-width: 0; }
+.we-grid select {
+  max-width: 100%; min-width: 0; font: 1rem var(--mono); color: inherit; background: transparent;
+  border: 1px solid var(--knee-line); border-radius: 0; padding: 8px; min-height: 40px; cursor: pointer;
+}
+.we-pick { margin: 12px 0 22px; }
+.we-pick select { flex: 1 1 180px; }
+.we-build h3 { margin-top: 18px; }
+.we-build .we-spec { font: .9rem/1.45 var(--mono); color: #20685e; margin-top: 6px; }
+.we-analysis { background: #101d2a; color: #f0f7fc; font: 1rem/1.4 var(--mono); }
+.we-analysis .knee-panel__eyebrow, .wolf .we-analysis .cad-note { color: #b7cbdc; }
+.wolf .we-analysis p { color: #dce8f1; font-family: var(--sans, sans-serif); font-size: .86rem; }
+.wolf .we-analysis a, .we-analysis b, .we-range strong { color: #72e1d3; }
+.we-modes { gap: 0; margin: 12px 0 22px; flex-wrap: nowrap; }
+.we-modes button, .we-options button { flex: 1; border: 1px solid #486077; padding: 9px 5px; min-height: 40px; }
+.we-modes button[aria-pressed=true] { color: #101d2a; background: #eaf3f9; }
+.we-options button { min-height: 34px; font-size: .82rem; padding: 6px; }
+.we-options button[aria-pressed=true] { color: #72e1d3; border-color: #72e1d3; background: #16403f; }
+.we-options button:hover, .we-modes button:hover { border-color: #eefaff; }
+.we-range { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; margin: 14px 0 6px; }
+.we-range strong { font-weight: 400; font-size: 1.3rem; }
+.we-range input { grid-column: 1/-1; width: 100%; margin: 0; height: 26px; accent-color: #72e1d3; cursor: pointer; }
+.we-share { justify-content: space-between; margin-block: 16px; }
+.we-share select { background: #192f42; border-color: #486077; min-height: 34px; padding-block: 5px; }
+.we-plot > div { display: grid; grid-template-columns: minmax(0, 1fr) 24% 26%; text-align: right; gap: 6px; border-bottom: 1px solid #34495c; padding: 8px 0; align-items: center; }
+.we-plot > div:first-child { color: #b7cbdc; font-size: .82rem; }
+.we-plot span:first-child { text-align: left; }
+.we-plot i { display: block; height: 4px; margin-top: 5px; }
+.we-plot strong { font-weight: 400; color: #72e1d3; }
+.we-beam { width: 100%; display: block; max-height: 165px; background: #192f42; margin-block: 12px; font-size: 12px; }
+.we-reactions { justify-content: space-between; }
+.we-reactions b { display: block; font-size: 1.2rem; font-weight: 400; }
+.wolf-engineering details { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--knee-line); }
+.we-analysis details { border-color: #34495c; }
+.wolf-engineering summary { cursor: pointer; font: .94rem/1.4 var(--mono); }
+.we-evidence { border-top: 1px solid var(--knee-line); background: #eef3ef; }
+.we-evidence p { max-width: 1040px; }
+@media (max-width: 860px) {
+  .we-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 530px) {
+  .wolf .we-actions button, .wolf .we-actions a { padding: 9px 8px; font-size: .78rem; }
+  .we-actions { gap: 6px; }
+  .we-analysis { font-size: .88rem; }
+  .we-plot > div { grid-template-columns: 1fr auto auto; column-gap: 8px; }
+  .we-plot > div > :nth-child(2) { min-width: 65px; }
+  .we-plot > div > :nth-child(3) { min-width: 76px; }
+  .we-plot > div:first-child, .we-options button { font-size: .74rem; }
+  .we-options button, .we-modes button { align-self: stretch; }
+  .we-reactions b { font-size: .94rem; }
+  .we-share select { font-size: .85rem; }
+  .we-pick button { width: 100%; }
+}

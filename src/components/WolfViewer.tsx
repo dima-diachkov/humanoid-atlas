@@ -4,6 +4,7 @@ import { OrbitControls, useGLTF } from '@react-three/drei';
 import { DoubleSide, Euler, Mesh, Plane, Vector3 } from 'three';
 import { Link } from 'react-router-dom';
 import { openFace, spread, wolfCount, wolfGroups, wolfLicense, wolfModel, wolfSpec, wolfStep, type WolfGroup, type WolfId } from '../data/wolf';
+import WolfEngineering from './WolfEngineering';
 import WolfMotion, { MotionEvidence } from './WolfMotion';
 import SceneBoundary from './SceneBoundary';
 import { canRender3D } from './webGLSupport';
@@ -96,6 +97,11 @@ export default function WolfViewer() {
     select(wolfGroups[1]);
   };
   const inspect = (id: WolfId) => select(wolfGroups.find(part => part.id === id)!);
+  const jump = (id: string) => {
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
+  };
   const sections = mode === 'Section';
   const fallback = <Fallback />;
   const tabs = (
@@ -105,14 +111,17 @@ export default function WolfViewer() {
     </div>
   );
   return (
-    <section className="cad-study wolf">
+    <section className="cad-study wolf" id="wolf-viewer" tabIndex={-1}>
       <header>
         <div>
           <div className="knee-panel__eyebrow">Actuator CAD / Study 02 · Anthrobotics</div>
           <h1>WOLF V1.1</h1>
           <p>Wolfrom planetary drive · Independent example, separate from the <Link to="#cad">Berkeley knee</Link>.</p>
         </div>
-        <a href={wolfModel} download>Download GLB ↓</a>
+        <div className="we-actions">
+          <button onClick={() => jump('wolf-engineering')}>Materials &amp; loads ↓</button>
+          <a href={wolfModel} download>Download GLB ↓</a>
+        </div>
       </header>
       {available && mode === 'Motion' ? (
         <SceneBoundary fallback={fallback} onError={() => setFailed(true)}>
@@ -171,6 +180,7 @@ export default function WolfViewer() {
             <span>{selection.family}</span>
             <h3>{selection.label} × {selection.count}</h3>
             <p>{selection.note}</p>
+            <button className="we-jump" onClick={() => jump('wolf-engineering')}>Material &amp; load path ↓</button>
             {available && <button aria-pressed={isolated} onClick={() => { controls.current?.reset(); isolate(!isolated); }}>
               {isolated ? 'Return to ' + mode.toLowerCase() + ' view' : 'Isolate ' + selection.label.toLowerCase()}
             </button>}
@@ -178,6 +188,11 @@ export default function WolfViewer() {
         </aside>
       </div>}
       <MotionEvidence />
+      <WolfEngineering part={selection} choose={inspect} inspect={available ? () => {
+        changeMode('Assembled');
+        isolate(true);
+        jump('wolf-viewer');
+      } : undefined} />
       <footer>
         <div><h3>WOLF V1.1 specifications</h3>
           <p>Anthrobotics lists a nominal 34:1 reduction, 202.3 mm diameter and 67 mm height. The GLB measures about 202.17 mm across and 67 mm high. Use the original CAD for fit checks.</p>
