@@ -25,7 +25,7 @@ Build an engineering research portal for humanoid robotics. A user can select a 
 | Feature branch | [feature/knee-drive-mvp](https://github.com/dima-diachkov/humanoid-atlas/tree/feature/knee-drive-mvp) |
 | Initial upstream commit | `be296cea851bec508c0974b36a69426f9044eb0d` |
 | Verified branch baseline (2026-12-19) | `0e55d22` matched the user fork and was deployed to protected staging before the asset audit changes. |
-| CAD application commits | `ba0acf2` for the [knee](http://127.0.0.1:4173/research/knee-drive#cad), `c569156` for the [WOLF actuator](http://127.0.0.1:4173/research/knee-drive#actuator). Both verified locally. No CAD staging deployment confirmed. |
+| CAD application commits | `ba0acf2` for the [knee](http://127.0.0.1:4173/research/knee-drive#cad), `c569156` for the [WOLF actuator](http://127.0.0.1:4173/research/knee-drive#actuator). Motion added in `4f26274`. All three verified locally. No CAD staging deployment confirmed. |
 | Local development | `pnpm dev`, then http://127.0.0.1:5173/research/knee-drive |
 | Vercel project | `humanoid-atlas-knee-preview` |
 | Latest confirmed deployment (2026-12-19) | [Protected staging preview](https://humanoid-atlas-knee-preview-2ovc35va5-dimadiachkovs-projects.vercel.app/research/knee-drive#architectures) — `2f3c623`, READY, staging, anonymous HTTP 302. All four Vite output names reproduced locally with the Git LF copy of LICENSE. |
@@ -39,10 +39,11 @@ The staging deployment was manually initiated from the GitHub commit. Automatic 
 | --- | --- |
 | Research navigation and leg entry point | Implemented |
 | Knee function, challenges, architecture comparison, materials, companies/research, and sources | Implemented in English |
-| Data set | 3 candidate architectures, 8 commercial references, 5 research examples, 18 structured primary sources |
+| Data set | 3 candidate architectures, 8 commercial references, 5 research examples, 19 structured primary sources |
 | Architecture models | High ratio (strain-wave), QDD (planetary), and linear linkage. Original procedural Three.js assemblies with orbit/zoom, Motion, and Exploded view. |
 | CAD study | [Berkeley Humanoid Lite V2](lite-knee.md), left leg of the lite variant. Three CAD-derived visual meshes, URDF motion, selectable links, exploded view, close-up pitch guides, download and labeled SVG fallback. |
-| Actuator CAD | [Anthrobotics WOLF V1.1](wolf-actuator.md). Independent 34:1 Wolfrom drive, 245 bodies, 13 selectable groups, movable section, exploded view and isolation. No claimed Berkeley fitment. |
+| Actuator CAD | [Anthrobotics WOLF V1.1](wolf-actuator.md). Independent Wolfrom drive, 245 bodies, 13 selectable groups, movable section, exploded view and isolation. No claimed Berkeley fitment. |
+| Actuator motion | [Ideal kinematics](wolf-actuator.md#motion-and-tooth-engagement) with fixed end plates, rotor, 12 planets and output rings. Track a planet in 3D or see the tooth profiles at Z = 16 mm. The model predicts 31.5:1 reverse output. Anthrobotics lists 34:1. |
 | Component inspection | Click/select representative assembly components, read descriptions, follow source links. |
 | Rotary comparison | Side-by-side models, shared 0–85° angle, synchronized mode, motor travel readouts. Example ratios 50:1 and 4:1 are illustrative. |
 | Commercial example | FHA-14C 50:1, 24 V DC, with [manufacturer manual](https://www.electromate.ca/media/assets/catalog-library/pdfs/harmonic-drive/fha_mini.pdf) section 1-4-2. The old STEP link returned 404 and was removed. No vendor CAD imported. |
@@ -63,7 +64,7 @@ Important code and evidence locations:
 | Check | Last recorded result | Next action |
 | --- | --- | --- |
 | Production build | Passed 2026-12-20. Large chunks remain (~1.19 MB and 888 kB before gzip) | Repeat for each code release |
-| Unit/integrity tests | 88 passed on 2026-12-20, including 7 CAD checks | Repeat for each code release |
+| Unit/integrity tests | 97 passed on 2026-12-20, including 16 CAD checks | Repeat for each code release |
 | Lint | License page and knee files passed. App.tsx has the same 4 errors and 3 warnings as before this audit. Baseline full-repository lint had 31 errors and 9 warnings. | Keep new files clean and avoid unrelated refactors |
 | Single assembly browser QA | All three models, component selection, and retention of 85° through mode switches passed locally on 2026-12-19 | Recheck after viewer changes |
 | Local comparison QA | Tested development and production builds. Checked 1440 × 960, 390 × 844 and 320 × 680 browser viewports across the run. Verified shared angles, motor travel, inspection, filters, source URLs, Back/Forward, Research, Skeleton → Legs and All OEMs. | Repeat [browser checks](knee-drive-mvp.md#repeatable-browser-checks) on protected staging. Mobile checks used viewport emulation. |
@@ -97,7 +98,9 @@ Vercel initially classified two attempts as production. One was removed and one 
 - [x] Prepare and integrate a named, selectable GLB with display materials. Verified interactive behavior and a 950 kB model in the local browser. Physical-device performance remains unmeasured.
 - [x] Link each visualized link to its original STL, URDF and general structural material/process record. Label the limits of the simulation export.
 - [x] Import a licensed drive assembly with individually visible gears, bearings and motor bodies. Distinguish printed and purchased components using the V1.1 bill of materials.
-- [ ] Next, verify material grades and actual production processes for a documented build. Confirm gear counts and boundary conditions before adding motion or torque calculations.
+- [x] Measure tooth counts from the STEP-derived model and check the assembly guide for the fixed, input and output groups. Animate the drive and check all 12 planet meshes at six profile pairs.
+- [ ] Next, confirm the signed output displacement per rotor turn on matching V1.1 hardware or obtain designer clarification of 31.5:1 versus 34:1. Keep the assumed boundary conditions explicit.
+- [ ] Verify material grades and production processes for a documented build before estimating torque under load.
 
 ### Phase 3 — Knee engineering calculator
 
@@ -131,3 +134,4 @@ Release changes as logical commits in the user fork. Validate locally with `pnpm
 | 2026-12-19 | Confirmed GitHub application commit `2f3c623` and Vercel staging `dpl_EkWALdLMGey2ATrC5VU13EziVpp8`. Local browser verified the Atlas and WebXR license texts, knee comparison and absence of PLY requests until Overview. The manual 3D release check remains red. No production merge. |
 | 2026-12-20 | Began Phase 2 independently of protected staging login. Added [Lite V2 CAD](lite-knee.md) in `ba0acf2`. Local browser checks included desktop and 390 × 844 emulation, link selection, dimensions, 0°/135°, exploded view, close-up, reset and the no-WebGL fixture. GLB and license served byte-for-byte. Build, 84 tests and targeted ESLint passed. No public release or main merge. |
 | 2026-12-20 | Added [WOLF V1.1](wolf-actuator.md) in `c569156`. Verified browser loading, 13 isolated groups, click selection, section adjustment, exploded spacing, reset, 390 × 844 navigation, no-WebGL access to sources and switching between CAD studies. Repeated export matched. GLB and notice served byte-for-byte, missing notice and altered GLB rejected. Build, 88 tests and targeted lint passed. Protected staging and public release remain pending. |
+| 2026-12-20 | Added [WOLF motion](wolf-actuator.md#motion-and-tooth-engagement) in `4f26274`. Verified 1,728 sampled radial gaps, three rolling constraints and 14 rendered profile bands. Local browser checks covered 1280 × 720, 390 × 844 and 320 × 680 viewports, tracking, section switching, reverse and stepping. After fixing reset during playback, confirmed +360° input gives −11.43° output and reversing the step returns all readings to zero. Build, 97 tests and targeted lint passed. The full 3D release check still flags 28 inherited files. No staging deployment or main merge performed. |
