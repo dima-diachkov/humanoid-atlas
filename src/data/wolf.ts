@@ -9,7 +9,7 @@ export const wolfGroups = [
   { id: 'planets', label: 'Planets', count: 12, color: '#60bcb4', family: 'Printed gearing',
     note: 'Twelve stepped planet gears sit between the sun and the two ring gears. WOLF uses no separate planet carrier or planet bearings.' },
   { id: 'rings', label: 'Ring gears', count: 2, color: '#7795b9', family: 'Printed gearing',
-    note: 'Two internally toothed rings mesh with the planets. Their differential motion produces the high reduction in this Wolfrom gear train.' },
+    note: 'Two internally toothed rings mesh with the planets. They turn together with the output shell. The fixed end plates have a different tooth count, producing the reduction.' },
   { id: 'rotor', label: 'Rotor', count: 2, color: '#7185a2', family: '8318 motor',
     note: 'The outer rotor and its body surround the stationary motor core. The rotor carries the magnets and drives the sun gear.' },
   { id: 'stator', label: 'Stator', count: 1, color: '#ced9e0', family: '8318 motor',
@@ -27,7 +27,7 @@ export const wolfGroups = [
   { id: 'shell', label: 'Outer rings', count: 2, color: '#445975', family: 'Printed structure',
     note: 'The two outer housing rings enclose the gear train and support the bearing assemblies. They are distinct from the toothed rings.' },
   { id: 'plates', label: 'End plates', count: 2, color: '#90a9bc', family: 'Printed structure',
-    note: 'The front and back plates close the actuator. The back plate provides the motor and encoder mounting interfaces.' },
+    note: 'The front and back plates hold the actuator fixed and mesh with the ends of the planets. The back plate provides the motor and encoder mounting interfaces.' },
   { id: 'encoder', label: 'Encoder mounts', count: 2, color: '#e39356', family: 'Printed structure',
     note: 'The encoder housing and magnet holder locate the sensing components. The encoder board and its sensing magnet are absent from this STEP.' },
 ] as const;

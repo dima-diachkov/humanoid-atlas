@@ -4,12 +4,14 @@ import { OrbitControls, useGLTF } from '@react-three/drei';
 import { DoubleSide, Euler, Mesh, Plane, Vector3 } from 'three';
 import { Link } from 'react-router-dom';
 import { openFace, spread, wolfCount, wolfGroups, wolfLicense, wolfModel, wolfSpec, wolfStep, type WolfGroup, type WolfId } from '../data/wolf';
+import WolfMotion, { MotionEvidence } from './WolfMotion';
 import SceneBoundary from './SceneBoundary';
 import { canRender3D } from './webGLSupport';
 import './KneeCadViewer.css';
 import './WolfViewer.css';
+import './WolfMotion.css';
 
-const modes = ['Open', 'Assembled', 'Section', 'Exploded'] as const;
+const modes = ['Motion', 'Open', 'Assembled', 'Section', 'Exploded'] as const;
 type Mode = typeof modes[number];
 type View = {
   mode: Mode; selection: WolfGroup; isolated: boolean; gap: number; cut: number;
@@ -74,7 +76,7 @@ function Fallback() {
 }
 
 export default function WolfViewer() {
-  const [mode, setMode] = useState<Mode>('Open');
+  const [mode, setMode] = useState<Mode>(canRender3D ? 'Motion' : 'Open');
   const [gap, setGap] = useState(85);
   const [cut, setCut] = useState(0);
   const [selection, select] = useState<WolfGroup>(wolfGroups[1]);
@@ -96,6 +98,12 @@ export default function WolfViewer() {
   const inspect = (id: WolfId) => select(wolfGroups.find(part => part.id === id)!);
   const sections = mode === 'Section';
   const fallback = <Fallback />;
+  const tabs = (
+    <div role="group" aria-label="Actuator view">
+      {modes.map(item => <button key={item} aria-pressed={!isolated && mode === item}
+        onClick={() => changeMode(item)}>{item}</button>)}
+    </div>
+  );
   return (
     <section className="cad-study wolf">
       <header>
@@ -106,13 +114,14 @@ export default function WolfViewer() {
         </div>
         <a href={wolfModel} download>Download GLB ↓</a>
       </header>
-      <div className="cad-grid">
+      {available && mode === 'Motion' ? (
+        <SceneBoundary fallback={fallback} onError={() => setFailed(true)}>
+          <WolfMotion tabs={tabs} />
+        </SceneBoundary>
+      ) : <div className="cad-grid">
         <div className="cad-view">
           {available && <div className="cad-toolbar">
-            <div role="group" aria-label="Actuator view">
-              {modes.map(item => <button key={item} aria-pressed={!isolated && mode === item}
-                onClick={() => changeMode(item)}>{item}</button>)}
-            </div>
+            {tabs}
             <button onClick={reset}>Reset</button>
           </div>}
           <div className="cad-stage" role="region" aria-label="WOLF V1.1 actuator">
@@ -167,10 +176,11 @@ export default function WolfViewer() {
             </button>}
           </div>
         </aside>
-      </div>
+      </div>}
+      <MotionEvidence />
       <footer>
         <div><h3>WOLF V1.1 specifications</h3>
-          <p>Anthrobotics lists a 34:1 reduction, 202.3 mm diameter and 67 mm height. The GLB measures about 202.17 mm across and 67 mm high. Use the original CAD for fit checks.</p>
+          <p>Anthrobotics lists a nominal 34:1 reduction, 202.3 mm diameter and 67 mm height. The GLB measures about 202.17 mm across and 67 mm high. Use the original CAD for fit checks.</p>
           <p>The bill of materials specifies an Eaglepower 8318 100 KV motor and printed gearing. Display colors identify groups. The export omits some fasteners and electronics.</p>
           <a href={wolfSpec} target="_blank" rel="noreferrer">Versioned specifications &amp; parts list ↗</a>
         </div>

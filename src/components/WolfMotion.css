@@ -1,0 +1,66 @@
+.wolf .cad-toolbar button { padding-inline: clamp(6px, .92vw, 14px); }
+.wolf-motion .cad-stage { height: clamp(360px, 52vh, 630px); }
+.wolf-motion button.wolf-track {
+  position: absolute; top: 14px; right: 14px; background: #102131da; color: #d3ebf9;
+  border: 1px solid #638299; padding: 8px 12px; font-size: .82rem;
+}
+.wolf-motion button.wolf-track:hover, .wolf-motion button.wolf-track[aria-pressed=true] {
+  background: #285164; color: #fff;
+}
+.wolf-transport { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 14px; border-top: 1px solid #304357; }
+.wolf-transport button, .wolf-transport select {
+  border: 1px solid #496178; padding: 8px 11px; min-height: 38px; color: #e4eef7; background: #142638;
+  font: .85rem var(--mono); cursor: pointer;
+}
+.wolf-transport button:hover, .wolf-transport button[aria-pressed=true] { background: #34516a; }
+.wolf-transport button.wolf-play { background: #68e1ca; color: #0e2531; min-width: 76px; border-color: #68e1ca; }
+.wolf-transport button.wolf-play:hover { background: #a7f1df; }
+.wolf-transport label { margin-right: auto; display: flex; gap: 8px; align-items: center; color: #b7c8d6; font: .83rem var(--mono); }
+.wolf-motion dl { margin: 15px 0; }
+.wolf-motion .cad-info dl div { padding: 12px 0; flex-wrap: wrap; gap: 4px; }
+.wolf-motion dt { display: flex; gap: 9px; align-items: center; color: #394550; font-size: .96rem; }
+.wolf-motion dt i { width: 10px; height: 10px; border-radius: 50%; }
+.wolf-motion .wolf-orbit { border: 2px solid #279f8a; }
+.wolf-motion dd { color: #132d40; font-size: 1.13rem; }
+.wolf-motion .wolf-ratio { margin-block: 16px; background: #edf5f2; border-left: 3px solid #23665f; padding: 13px 15px; }
+.wolf-motion .wolf-ratio strong { font: 1.08rem var(--mono); color: #174940; }
+.wolf-motion .wolf-ratio p { margin-bottom: 0; font-size: .86rem; }
+.wolf-evidence { margin-top: 16px; border: 1px solid var(--knee-line); background: var(--knee-card); padding: 16px 22px; }
+.wolf-evidence summary { font: 1rem var(--mono); cursor: pointer; }
+.wolf-evidence p { max-width: 960px; }
+@media (min-width: 861px) and (max-height: 820px) {
+  .wolf-motion .cad-stage { height: max(288px, calc(100vh - 405px)); }
+  .wolf-motion .cad-info dl div { padding-block: 7px; }
+  .wolf-motion .cad-info dl { margin-block: 8px; }
+  .wolf-motion .wolf-ratio { margin-block: 9px; padding: 8px 11px; }
+  .wolf-motion .cad-info p { line-height: 1.38; }
+  .wolf-transport { padding: 9px 14px; }
+}
+@media (max-width: 1020px) {
+  .wolf-transport label { font-size: 0; gap: 0; }
+  .wolf-transport button, .wolf-transport select { font-size: .8rem; padding-inline: 8px; }
+}
+@media (max-width: 620px) {
+  .wolf .cad-toolbar { padding: 8px 6px; }
+  .wolf .cad-toolbar button { padding-inline: clamp(3px, 1.1vw, 6px); font-size: clamp(.62rem, 2.85vw, .76rem); }
+  .wolf-motion .cad-stage { height: clamp(305px, 44vh, 430px); }
+  .wolf-transport { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 10px; }
+  .wolf-transport button, .wolf-transport label { grid-column: span 2; margin: 0; }
+  .wolf-transport button:nth-last-child(-n+2) { grid-column: span 3; }
+  .wolf-transport select { width: 100%; }
+  .wolf-motion button.wolf-track { top: 8px; right: 8px; font-size: .74rem; padding: 6px 8px; }
+}
+@media (max-width: 360px) {
+  .wolf .cad-toolbar { padding-inline: 3px; gap: 2px; }
+  .wolf .cad-toolbar button { font-size: .59rem; padding-inline: 2px; }
+}
+.wolf-motion button.wolf-section-toggle { right: auto; left: 14px; }
+.wolf-motion .cad-hint { padding: 4px 7px; background: #101d2ad9; border-radius: 2px; }
+@media (max-width: 620px) {
+  .wolf-motion .cad-stage { flex-grow: 0; height: clamp(256px, calc(100svh - 530px), 410px); }
+  .wolf-motion button.wolf-section-toggle { left: 8px; }
+  .wolf-motion .cad-hint { left: 8px; bottom: 6px; font-size: .64rem; }
+  .wolf-motion .wolf-transport { padding: 7px; }
+  .wolf:has(.wolf-motion) header { gap: 6px; margin-bottom: 10px; }
+  .wolf:has(.wolf-motion) header p { font-size: .8rem; }
+}

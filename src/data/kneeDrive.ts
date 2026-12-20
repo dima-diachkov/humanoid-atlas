@@ -1,3 +1,4 @@
+import { wolfGuide } from './wolfMotion';
 import { wolfSpec, wolfStep } from './wolf';
 import { liteFolder, liteUrdf } from './liteKnee';
 
@@ -111,6 +112,11 @@ export interface MassReductionPath {
 const verifiedAt = '2026-12-05';
 
 export const kneeSources: EvidenceSource[] = [
+  {
+    id: 'src-wolf-guide', title: 'WOLF V1.1 · Actuator Assembly and Usage Guide',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
+    url: wolfGuide, note: 'Steps 5–12 and usage guidelines establish the drive connections and fixed plates. The listed 34:1 differs from the 31.5:1 implied by the STEP teeth.',
+  },
   {
     id: 'src-wolf-step', title: 'WOLF actuator · AP242 assembly',
     publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
