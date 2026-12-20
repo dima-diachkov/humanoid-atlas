@@ -13,16 +13,20 @@ import {
   type EvidenceStatus,
   type KneeArchitectureId,
 } from '../data/kneeDrive';
+import { calculateKnee, initialCalculator, scenarios, type CalculatorState } from '../data/kneeTorque';
 import './KneeDriveResearch.css';
+
+const KneeCalculator = lazy(() => import('./KneeCalculator'));
 
 const WolfViewer = lazy(() => import('./WolfViewer'));
 const KneeCadViewer = lazy(() => import('./KneeCadViewer'));
 const KneeAssemblyModel = lazy(() => import('./KneeAssemblyModel'));
 
-type SectionId = 'overview' | 'cad' | 'actuator' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
+type SectionId = 'overview' | 'calculator' | 'cad' | 'actuator' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
 
 const sections: { id: SectionId; label: string }[] = [
   { id: 'overview', label: 'Function and design' },
+  { id: 'calculator', label: 'Torque calculator' },
   { id: 'cad', label: 'Knee CAD' },
   { id: 'actuator', label: 'Actuator CAD' },
   { id: 'problems', label: 'Challenges' },
@@ -240,7 +244,9 @@ function RotaryComparison() {
   );
 }
 
-function ArchitecturesSection() {
+function ArchitecturesSection({ calculator }: { calculator: CalculatorState }) {
+  const { id, robot, cases } = calculator;
+  const { demand } = useMemo(() => calculateKnee(robot, id, cases[id]), [robot, id, cases]);
   const [selected, setSelected] = useState<Set<KneeArchitectureId>>(() => new Set(kneeArchitectures.map((item) => item.id)));
   const visibleProducts = useMemo(() => commercialSolutions.filter((product) => selected.has(product.architectureId)), [selected]);
 
@@ -256,6 +262,10 @@ function ArchitecturesSection() {
   return (
     <section className="knee-section-grid">
       <div className="knee-cad-entry">Explore a real joint <Link to="#cad">Berkeley Humanoid Lite V2 →</Link></div>
+      <div className="knee-cad-entry">
+        {scenarios[id].label} · {demand ? demand.peak.torque.toFixed(1) + ' N·m peak / ' + demand.rms.toFixed(1) + ' N·m RMS / ' + (demand.maxSpeed * 30 / Math.PI).toFixed(1) + ' rpm max per knee' : 'Check motion inputs'}
+        <Link to="#calculator">Edit torque demand →</Link>
+      </div>
       <RotaryComparison />
       <div className="knee-panel knee-panel--full">
         <div className="knee-panel__eyebrow">Three candidate architectures</div>
@@ -438,15 +448,17 @@ function SourcesSection() {
 export default function KneeDriveResearch() {
   const { hash, search } = useLocation();
   const navigate = useNavigate();
+  const [calculator, setCalculator] = useState(initialCalculator);
   const activeSection = sections.find((section) => section.id === hash.slice(1))?.id ?? 'overview';
 
+  const standalone = activeSection === 'cad' || activeSection === 'actuator' || activeSection === 'calculator';
   const selectSection = (section: SectionId) => {
     if (section !== activeSection) navigate({ search, hash: section });
   };
 
   return (
-    <div className="knee-research" key={activeSection === 'cad' || activeSection === 'actuator' ? activeSection : 'research'}>
-      {activeSection !== 'cad' && activeSection !== 'actuator' && <div className="knee-hero">
+    <div className="knee-research" key={standalone ? activeSection : 'research'}>
+      {!standalone && <div className="knee-hero">
         <div className="knee-hero__copy">
           <span className="knee-hero__kicker">Research route 01 / hardware</span>
           <h1>Knee joint drive</h1>
@@ -472,12 +484,15 @@ export default function KneeDriveResearch() {
         ))}
       </nav>
 
-      <div className="knee-content" aria-live="polite">
+      <div className="knee-content" aria-live={activeSection === 'calculator' ? 'off' : 'polite'}>
+        {activeSection === 'calculator' && <Suspense fallback={<div role="status">Loading calculator…</div>}>
+          <KneeCalculator state={calculator} update={setCalculator} />
+        </Suspense>}
         {activeSection === 'actuator' && <Suspense fallback={loadingAssembly}><WolfViewer /></Suspense>}
         {activeSection === 'cad' && <Suspense fallback={loadingAssembly}><KneeCadViewer /></Suspense>}
         {activeSection === 'overview' && <OverviewSection />}
         {activeSection === 'problems' && <ProblemsSection />}
-        {activeSection === 'architectures' && <ArchitecturesSection />}
+        {activeSection === 'architectures' && <ArchitecturesSection calculator={calculator} />}
         {activeSection === 'materials' && <MaterialsSection />}
         {activeSection === 'ecosystem' && <EcosystemSection />}
         {activeSection === 'sources' && <SourcesSection />}

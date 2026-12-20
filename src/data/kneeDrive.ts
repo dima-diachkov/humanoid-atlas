@@ -1,3 +1,4 @@
+import { kneeMethods } from './kneeTorque';
 import { wolfRefs } from './wolfLoads';
 import { wolfGuide } from './wolfMotion';
 import { wolfPrintFiles, wolfRelease, wolfSpec, wolfStep } from './wolf';
@@ -113,6 +114,21 @@ export interface MassReductionPath {
 const verifiedAt = '2026-12-05';
 
 export const kneeSources: EvidenceSource[] = [
+  {
+    id: 'src-knee-statics', title: 'Modern Robotics · Statics of open chains',
+    publisher: 'Northwestern University', kind: 'paper', lastVerified: '2026-12-20', url: kneeMethods.statics,
+    note: 'Section 5.2 explains joint torques from applied forces. The calculator reduces this to one vertical load.',
+  },
+  {
+    id: 'src-knee-time', title: 'Modern Robotics · Point-to-point trajectories',
+    publisher: 'Northwestern University', kind: 'paper', lastVerified: '2026-12-20', url: kneeMethods.trajectory,
+    note: 'Sections 9.1–9.2 cover polynomial time scaling. The motion presets are illustrative.',
+  },
+  {
+    id: 'src-knee-rms', title: 'Motor sizing · speed, acceleration and RMS torque',
+    publisher: 'Oriental Motor', kind: 'manufacturer', lastVerified: '2026-12-20', url: kneeMethods.rms,
+    note: 'Time weighting across a duty cycle. Knee output RMS alone does not establish motor thermal limits.',
+  },
   {
     id: 'src-wolf-tests', title: 'WOLF V1.2 · reported prototype tests',
     publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20', url: wolfRefs.tests,
