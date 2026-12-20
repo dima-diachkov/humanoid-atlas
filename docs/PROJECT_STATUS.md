@@ -39,12 +39,13 @@ The staging deployment was manually initiated from the GitHub commit. Automatic 
 | --- | --- |
 | Research navigation and leg entry point | Implemented |
 | Knee function, challenges, architecture comparison, materials, companies/research, and sources | Implemented in English |
-| Data set | 3 candidate architectures, 8 commercial references, 5 research examples, 26 structured sources |
+| Data set | 3 candidate architectures, 8 commercial references, 5 research examples, 29 structured sources |
 | Architecture models | High ratio (strain-wave), QDD (planetary), and linear linkage. Original procedural Three.js assemblies with orbit/zoom, Motion, and Exploded view. |
 | CAD study | [Berkeley Humanoid Lite V2](lite-knee.md), left leg of the lite variant. Three CAD-derived visual meshes, URDF motion, selectable links, exploded view, close-up pitch guides, download and labeled SVG fallback. |
 | Actuator CAD | [Anthrobotics WOLF V1.1](wolf-actuator.md). Independent Wolfrom drive, 245 bodies, 13 selectable groups, movable section, exploded view and isolation. No claimed Berkeley fitment. |
 | Actuator motion | [Ideal kinematics](wolf-actuator.md#motion-and-tooth-engagement) with fixed end plates, rotor, 12 planets and output rings. Track a planet in 3D or see the tooth profiles at Z = 16 mm. The [STEP and independent STL checks](wolf-actuator.md#why-315-and-34-differ) support 31.5:1 reverse output. Forcing 34:1 causes sampled profile overlap under the same constraints. The origin of the specification and hardware ratio remain open. |
 | WOLF engineering | [Materials and manufacturing](wolf-actuator.md#materials-and-manufacturing) for all 13 groups, linked CAD isolation, editable gear torque and load sharing, independent bearing load and offset. Static comparisons only. |
+| Knee torque calculator | [Local preview](http://127.0.0.1:4173/research/knee-drive#calculator) in `1166ff8`. Hold, squat, step up and step down with synchronized leg motion and torque plot, peak and RMS torque, speed, work, CSV and architecture comparison. [Assumptions and reference cases](knee-torque.md). |
 | Component inspection | Click/select representative assembly components, read descriptions, follow source links. |
 | Rotary comparison | Side-by-side models, shared 0–85° angle, synchronized mode, motor travel readouts. Example ratios 50:1 and 4:1 are illustrative. |
 | Commercial example | FHA-14C 50:1, 24 V DC, with [manufacturer manual](https://www.electromate.ca/media/assets/catalog-library/pdfs/harmonic-drive/fha_mini.pdf) section 1-4-2. The old STEP link returned 404 and was removed. No vendor CAD imported. |
@@ -64,8 +65,8 @@ Important code and evidence locations:
 
 | Check | Last recorded result | Next action |
 | --- | --- | --- |
-| Production build | Passed 2026-12-20. Large chunks remain (~1.19 MB and 894 kB before gzip) | Repeat for each code release |
-| Unit/integrity tests | 105 passed on 2026-12-20, including 18 CAD and 6 materials/load checks | Repeat for each code release |
+| Production build | Passed 2026-12-20. Large chunks remain (~1.20 MB and 886 kB before gzip) | Repeat for each code release |
+| Unit/integrity tests | 117 passed on 2026-12-20, including 18 CAD, 6 materials/load and 12 knee calculator checks | Repeat for each code release |
 | Lint | License page and knee files passed. App.tsx has the same 4 errors and 3 warnings as before this audit. Baseline full-repository lint had 31 errors and 9 warnings. | Keep new files clean and avoid unrelated refactors |
 | Single assembly browser QA | All three models, component selection, and retention of 85° through mode switches passed locally on 2026-12-19 | Recheck after viewer changes |
 | Local comparison QA | Tested development and production builds. Checked 1440 × 960, 390 × 844 and 320 × 680 browser viewports across the run. Verified shared angles, motor travel, inspection, filters, source URLs, Back/Forward, Research, Skeleton → Legs and All OEMs. | Repeat [browser checks](knee-drive-mvp.md#repeatable-browser-checks) on protected staging. Mobile checks used viewport emulation. |
@@ -108,10 +109,11 @@ Vercel initially classified two attempts as production. One was removed and one 
 
 ### Phase 3 — Knee engineering calculator
 
-- [ ] Next, define a reference scenario with explicitly editable robot mass, leg geometry, load case, range of motion, desired speed, voltage, and cooling assumptions.
-- [ ] Establish a common comparison method for output torque and speed, RMS/peak load, transmission ratio, efficiency, actuator/structure mass, and energy. Use experimentally supported values or explicit assumptions.
-- [ ] Implement the calculator with units, input validation, equations, and documented limits. Show unknown inputs and avoid misleading rankings.
-- [ ] Validate representative cases, edge conditions, and results against primary sources and tests. Connect the result to architecture comparison without conflating unlike datasheet ratings.
+- [x] Define four editable load cases with robot mass, payload, leg geometry, support share, range, timing or peak speed, voltage and cooling assumptions.
+- [x] Compare joint peak and RMS torque, speed, ideal transmission requirements and motion energy under the same load. Total mass includes the structure and installed actuators. Cooling is recorded only.
+- [x] Implement the calculator with units, input validation, equations, documented limits and CSV export. Link the selected demand to Compare without ranking products.
+- [x] Verify representative cases against analytical statics, finite differences and work balance. Cover edge conditions and document the mechanics references.
+- [ ] Next, compare a measured knee cycle with the model using synchronized ground reactions, joint angles and torque. Obtain installed mass breakdowns, matched motor maps and thermal data before assessing products.
 
 ### Phase 4 — Extend to more body nodes
 
@@ -141,3 +143,4 @@ Release changes as logical commits in the user fork. Validate locally with `pnpm
 | 2026-12-20 | Added [WOLF motion](wolf-actuator.md#motion-and-tooth-engagement) in `4f26274`. Verified 1,728 sampled radial gaps, three rolling constraints and 14 rendered profile bands. Local browser checks covered 1280 × 720, 390 × 844 and 320 × 680 viewports, tracking, section switching, reverse and stepping. After fixing reset during playback, confirmed +360° input gives −11.43° output and reversing the step returns all readings to zero. Build, 97 tests and targeted lint passed. The full 3D release check still flags 28 inherited files. No staging deployment or main merge performed. |
 | 2026-12-20 | Investigated the ratio discrepancy in `82fe157`. The [standalone STL audit](../tools/check-wolf-ratio.mjs) checked 168 circles across eight source files. One complete planet orbit gives 2.625 input turns and −1/12 output turn. The two measured ring sections gave 0/24 overlapping pairs at 31.5:1 versus 24/24 at a forced 34:1 after one input turn. No published derivation found. Build, 99 tests and targeted lint passed. Verified the expanded comparison locally at desktop and 320 px width, plus the single-turn readout. The asset check still holds 28 unrelated legacy files. No Vercel deployment or main merge performed. |
 | 2026-12-20 | Added [WOLF materials and static loads](wolf-actuator.md#load-cases-and-evidence) in `c711095`. Verified guide pp. 4–6, PolySonic PLA data, V1.2 changes and 51 mm row spacing. Checked all 13 component records, CAD isolation, torque presets, 12/6/3 sharing, overhung bearing reactions, desktop and 320 px layouts, and calculation without WebGL. Build, 105 tests and targeted lint passed. The full 3D release check still holds 28 unrelated legacy files. No deployment or main merge performed. |
+| 2026-12-20 | Added the [knee torque calculator](knee-torque.md) in `1166ff8`. At 60 kg and 400 mm per link the reference squat peaks at 93.35 N·m per knee and single support at 160.70 N·m. Build, 117 tests and targeted lint passed. Checked four scenarios, time and speed inputs, playback, invalid inputs, reset, CSV and Compare on local preview, including narrow layouts down to 320 px. The 3D release check still holds 28 unrelated legacy assets. No Vercel deployment or main merge performed. |
