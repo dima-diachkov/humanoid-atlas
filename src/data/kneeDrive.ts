@@ -1,5 +1,5 @@
 import { wolfGuide } from './wolfMotion';
-import { wolfSpec, wolfStep } from './wolf';
+import { wolfPrintFiles, wolfRelease, wolfSpec, wolfStep } from './wolf';
 import { liteFolder, liteUrdf } from './liteKnee';
 
 export type EvidenceStatus = 'confirmed' | 'manufacturer-claim' | 'research-result' | 'hypothesis';
@@ -113,9 +113,19 @@ const verifiedAt = '2026-12-05';
 
 export const kneeSources: EvidenceSource[] = [
   {
+    id: 'src-wolf-stl', title: 'WOLF V1.1 · printable gears and plates',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
+    url: wolfPrintFiles, note: 'Independent STL sections confirm 96 teeth on the sun, 24 on each planet section, 156 on each end plate and 144 on each output ring.',
+  },
+  {
+    id: 'src-wolf-release', title: 'WOLF V1.1 · release notes',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
+    url: wolfRelease, note: 'The authors report the same gearing as V1.0 despite changes to the bearings, mounting points and plates.',
+  },
+  {
     id: 'src-wolf-guide', title: 'WOLF V1.1 · Actuator Assembly and Usage Guide',
     publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
-    url: wolfGuide, note: 'Steps 5–12 and usage guidelines establish the drive connections and fixed plates. The listed 34:1 differs from the 31.5:1 implied by the STEP teeth.',
+    url: wolfGuide, note: 'Steps 5–12 and the mounting guidance support the fixed-plate model. The listed 34:1 differs from the 31.5:1 implied by the STEP teeth.',
   },
   {
     id: 'src-wolf-step', title: 'WOLF actuator · AP242 assembly',

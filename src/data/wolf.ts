@@ -1,5 +1,7 @@
 const repo = 'https://github.com/Anthrobotics/wolf-actuator';
 export const wolfSpec = repo + '/tree/ff5ad5cbe97612c7bc71535dc443d0813a7ca042';
+export const wolfPrintFiles = repo + '/tree/26ca0eb414373e41ee8bc55c2b1ed0537d941714/CAD/stl';
+export const wolfRelease = repo + '/releases/tag/v1.1';
 export const wolfStep = repo + '/blob/776a5654bf2e6fdefbad1ce0f4d88dcaaf1e6dea/CAD/wolf-actuator-assembly.step';
 export const wolfModel = '/models/wolf-v11.glb';
 export const wolfLicense = '/models/WOLF-LICENSE.txt';

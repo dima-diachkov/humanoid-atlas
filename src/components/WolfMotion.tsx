@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import { DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three';
 import { toothBand } from '../data/wolfSection';
-import { wolfModel } from '../data/wolf';
+import { wolfModel, wolfPrintFiles, wolfRelease } from '../data/wolf';
 import { driveBody, pitchRadius, planetCenter, toothPitch, turn, wolfGuide, wolfPose, wolfReduction } from '../data/wolfMotion';
 
 type DriveProps = {
@@ -236,7 +236,7 @@ export default function WolfMotion({ tabs }: { tabs: ReactNode }) {
         <p>Follow the white mark on the bright planet. It spins opposite the rotor while its center travels with the rotor. Angles use the fixed frame.</p>
         <div className="wolf-ratio">
           <strong>{wolfReduction.toFixed(1)}:1 · Reverse output</strong>
-          <p>One rotor turn moves the output −11.43°. The STEP tooth counts imply {wolfReduction.toFixed(1)}:1. Anthrobotics lists 34:1. The physical ratio remains unverified.</p>
+          <p>One rotor turn moves the output −11.43°. The STEP assembly and printable parts agree. Anthrobotics lists 34:1. Hardware verification is pending.</p>
         </div>
         <p className="cad-note">{profiles ? 'Colored bands trace the tooth outlines at one axial plane. Their inner and outer web edges are simplified.' :
             'Rear cover and bearings are hidden. The index marks are visual guides. Playback speed is illustrative.'}</p>
@@ -248,10 +248,22 @@ export default function WolfMotion({ tabs }: { tabs: ReactNode }) {
 export function MotionEvidence() {
   return (
     <details className="wolf-evidence">
-      <summary>How the gear ratio was checked</summary>
-      <p>The rotor drives the 96-tooth sun. Each of the 12 planets has 24 teeth on both its center and end sections. The ends mesh with the 156-tooth fixed plates. The center meshes with two 144-tooth rings locked to the output housing.</p>
-      <p>For one input turn, the planet centers orbit 8/21 turn and each planet spins −44/21 turns in the fixed frame. The output moves −2/63 turn. This ideal calculation excludes backlash, slip and load effects.</p>
-      <a href={wolfGuide} target="_blank" rel="noreferrer">Assembly guide · steps 5–12 and mounting instructions ↗</a>
+      <summary>31.5:1 or 34:1? Check the gear ratio</summary>
+      <p><strong>Two independent counts agree.</strong> The STEP assembly and the original STL print files have a 96-tooth sun, 156-tooth fixed plates and 144-tooth output rings. Each of the 12 planets has 24 teeth on both its middle and end sections.</p>
+      <p>During one orbit of the planet centers, the planets roll past 156 fixed teeth. The sun turns 1 + 156/96 = 2.625 times. The output ring falls behind by 12 tooth pitches, or 12/144 of a turn. That gives 2.625 × 12 = 31.5 rotor turns per reverse output turn.</p>
+      <table>
+        <caption>After one rotor turn with both end plates fixed</caption>
+        <thead><tr><th scope="col">Ratio</th><th scope="col">Output</th><th scope="col">Tooth overlap in sampled pairs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">31.5:1 · CAD</th><td>−11.43°</td><td>0 of 24</td></tr>
+          <tr><th scope="row">34:1 · Guide</th><td>−10.59°</td><td>24 of 24</td></tr>
+        </tbody>
+      </table>
+      <p>Forcing only the rings to follow 34:1 shifts them by 0.84°, about a third of a tooth pitch. Their profiles then overlap all 12 planets on both rings in the sampled sections. This checks geometry only.</p>
+      <p>Anthrobotics already listed 34:1 in V1.0 and reported unchanged gearing in V1.1. We found no published derivation or paired shaft measurements to explain the discrepancy. The negative angles indicate reversal in the model.</p>
+      <a href={wolfGuide} target="_blank" rel="noreferrer">Assembly guide ↗</a>{' · '}
+      <a href={wolfPrintFiles} target="_blank" rel="noreferrer">Printable gears ↗</a>{' · '}
+      <a href={wolfRelease} target="_blank" rel="noreferrer">V1.1 release notes ↗</a>
     </details>
   );
 }

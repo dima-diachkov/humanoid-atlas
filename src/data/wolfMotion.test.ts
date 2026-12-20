@@ -41,6 +41,23 @@ const stations = [
   ['front-plate', -5, 72, 75, 'plate'], ['back-plate', 27, 72, 75, 'plate'],
 ] as const;
 
+function radialGap(planet: Point[], mate: Point[], index: number, pose: ReturnType<typeof wolfPose>,
+  row: typeof stations[number][4], low: number, high: number) {
+  const frame = pose.orbit - index * turn / 12;
+  const relative = pose.spin - frame;
+  const rotation = row === 'sun' ? pose.input : row === 'output' ? pose.output : 0;
+  let gap = Infinity;
+  for (const p of planet) {
+    const x = pitchRadius * 1000 + p.radius * Math.cos(p.angle + relative);
+    const y = p.radius * Math.sin(p.angle + relative);
+    const radius = Math.hypot(x, y);
+    if (row === 'sun' ? radius > high : radius < low) continue;
+    const radial = radius - radiusAt(mate, Math.atan2(y, x) + frame - rotation);
+    gap = Math.min(gap, row === 'sun' ? radial : -radial);
+  }
+  return gap;
+}
+
 describe('WOLF V1.1 kinematics', () => {
   it('satisfies all three rolling constraints for signed and multi-turn angles', () => {
     expect(wolfReduction).toBeCloseTo(31.5, 10);
@@ -75,6 +92,30 @@ describe('WOLF V1.1 kinematics', () => {
     }
   });
 
+  it('moves the output back twelve pitches per full orbit of the planet centers', () => {
+    const pose = wolfPose(2.625 * turn);
+    expect(pose.orbit).toBeCloseTo(turn, 10);
+    expect(pose.output * 144 / turn).toBeCloseTo(-12, 10);
+    expect((pose.spin - pose.orbit) * 24 / turn).toBeCloseTo(-156, 10);
+  });
+
+  it('detects profile overlap if only the ring is forced to −1/34 turn for one input turn', () => {
+    const pose = wolfPose(turn);
+    const forced = { ...pose, output: -turn / 34 };
+    const forcedGaps: number[] = [];
+    for (const [name, z, low, high, row] of stations) {
+      if (row !== 'output') continue;
+      const ring = section(name, z, low, high);
+      for (let i = 1; i <= 12; i++) {
+        const planet = section('planet-' + i, z, 9, 14);
+        expect(radialGap(planet, ring, i, pose, row, low, high)).toBeGreaterThan(0);
+        forcedGaps.push(radialGap(planet, ring, i, forced, row, low, high));
+      }
+    }
+    expect(forcedGaps).toHaveLength(24);
+    expect(Math.max(...forcedGaps)).toBeLessThan(0);
+  });
+
   for (const [name, z, low, high, row] of stations) {
     it('counts teeth and samples all twelve meshes against ' + name + ' at z=' + z, () => {
       const mate = section(name, z, low, high);
@@ -85,18 +126,7 @@ describe('WOLF V1.1 kinematics', () => {
         // One tooth period relative to the fixed plate covers one meshing cycle.
         for (let sample = 0; sample < 24; sample++) {
           const pose = wolfPose(sample / 24 * turn / (teeth.plate * wolfPose(1).orbit));
-          const frame = pose.orbit - i * turn / 12;
-          const relative = pose.spin - frame;
-          const rotation = row === 'sun' ? pose.input : row === 'output' ? pose.output : 0;
-          let gap = Infinity;
-          for (const p of planet) {
-            const x = pitchRadius * 1000 + p.radius * Math.cos(p.angle + relative);
-            const y = p.radius * Math.sin(p.angle + relative);
-            const radius = Math.hypot(x, y);
-            if (row === 'sun' ? radius > high : radius < low) continue;
-            const radial = radius - radiusAt(mate, Math.atan2(y, x) + frame - rotation);
-            gap = Math.min(gap, row === 'sun' ? radial : -radial);
-          }
+          const gap = radialGap(planet, mate, i, pose, row, low, high);
           // Coarse mesh sanity check only. No manufacturing clearance is inferred.
           expect(gap, 'planet ' + i + ', phase ' + sample).toBeGreaterThan(0);
           expect(gap).toBeLessThan(0.5);

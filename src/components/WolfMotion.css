@@ -28,6 +28,16 @@
 .wolf-evidence { margin-top: 16px; border: 1px solid var(--knee-line); background: var(--knee-card); padding: 16px 22px; }
 .wolf-evidence summary { font: 1rem var(--mono); cursor: pointer; }
 .wolf-evidence p { max-width: 960px; }
+.wolf-evidence table { border-collapse: collapse; width: min(100%, 680px); font-size: .88rem; text-align: left; }
+.wolf-evidence caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+.wolf-evidence :is(th, td) { padding: 8px; border-bottom: 1px solid var(--knee-line); text-align: left; }
+.wolf-evidence tbody tr:first-child { background: #39948616; }
+.wolf-evidence td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) {
+  .wolf-evidence { padding: 12px; }
+  .wolf-evidence table { font-size: .78rem; }
+  .wolf-evidence :is(th, td) { padding: 6px 3px; }
+}
 @media (min-width: 861px) and (max-height: 820px) {
   .wolf-motion .cad-stage { height: max(288px, calc(100vh - 405px)); }
   .wolf-motion .cad-info dl div { padding-block: 7px; }

@@ -35,6 +35,34 @@ The tests sample 12 planets against six mating profiles at 24 phases over a mesh
 
 In **Motion**, use **Reset** then **Step 1 turn** to reproduce the angles. **Step 1 tooth** advances the rotor by 3.75° in the selected direction. **Track planet** follows planet 12 at a bore radius of 62.354 mm. Its [tooth profiles](../src/data/wolfSection.ts) use the measured outlines at Z = 16 mm with simplified circular web boundaries. **Show 3D** restores the full tooth geometry. Readouts always use the fixed frame. Color, index marks, hidden covers and illustrative speed settings aid inspection. The animated adaptation and profiles retain CC BY-SA 4.0. All movement runs in the viewer and the downloaded GLB remains static.
 
+## Why 31.5 and 34 differ
+
+**Finding.** For the published parts and the mounting above, 34:1 is incompatible with continuous rigid meshing. The source of the published number remains unknown. Neither value has been verified here by measuring hardware.
+
+### Independent check using the print files
+
+The [initial V1.0 specification](https://github.com/Anthrobotics/wolf-actuator/blob/eb5fff44b2f3a19ede39913579c4439f3bd375e3/README.md#specifications) already lists 34:1. The [V1.1 release notes](https://github.com/Anthrobotics/wolf-actuator/releases/tag/v1.1) state that gearing was retained. The [V1.2 release](https://github.com/Anthrobotics/wolf-actuator/releases/tag/v1.2) describes mounting, bearing and encoder updates. The V1.1 STEP blob stayed identical through revision `776a5654`. We found no derivation or paired input/output angle measurements in the reviewed specifications, guide, release notes or repository issues.
+
+The [V1.0.5](https://github.com/Anthrobotics/wolf-actuator/tree/769e5e49b61449a0133f916e90e8e0f887ec2bc5/CAD/stl) and [V1.1](https://github.com/Anthrobotics/wolf-actuator/tree/26ca0eb414373e41ee8bc55c2b1ed0537d941714/CAD/stl) sun, planet set and internal ring files have identical Git blob IDs. Both plates changed, so we measured each version. The six V1.1 toothed STL files also match the V1.2 tree at `776a5654`.
+
+Run `node tools/check-wolf-ratio.mjs` from the repository root with Node 22. The [standalone check](../tools/check-wolf-ratio.mjs) fetches eight hash-pinned print files into the ignored cache on first use. It intersects STL triangles with planes in part coordinates, then counts pairs of tooth flank crossings on three concentric circles at each station. The 168 circles cover both sun rows, four rows on all 12 planets, two rings and four plates. This path does not use the GLB, STEP converter or animation code. It confirms the counts above, including 156 teeth on both older plates.
+
+### Count one orbit instead of one input turn
+
+In a frame following the planet centers through one complete orbit, the stationary plates pass 156 teeth backwards. Equal tooth counts at the middle and ends of each rigid planet transfer the same 156 pitches to both other meshes. Add one turn to return to the fixed frame.
+
+- Sun travel is 1 + 156/96 = 2.625 turns.
+- Output travel is 1 − 156/144 = −12/144 = −1/12 turn, or −30°.
+- Signed input divided by output is −31.5. The 12 planets share this motion in parallel.
+
+The 12-pitch difference occurs on the **144-tooth output**. Substituting 156 in that last conversion gives 2.625 × 156/12 = 34.125, which rounds to 34. This is a numerical coincidence that illustrates a possible calculation error. There is no evidence that Anthrobotics used that calculation.
+
+### Counterfactual and hardware check
+
+Holding the planet motion and initial phase fixed, one input turn gives −11.4286° in the model versus −10.5882° if the output alone is forced to −1/34 turn. The difference is 0.8403°, or 0.3361 of a 2.5° output pitch. At Z = 5.5 and 16 mm the [radial sampling test](../src/data/wolfMotion.test.ts) found positive minimum gaps for 24 of 24 planet/ring pairs at 31.5:1 and profile overlap for all 24 at 34:1. This is a cross-section consistency check. It cannot establish physical interference under load.
+
+To resolve the hardware question, identify the revision and count its teeth. Use independent rotor and output angle measurements relative to the fixed plates, with no controller ratio scaling. Record unwrapped angles after taking up play in one direction. For 21 positive rotor turns, expect −240° for the model or −222.35° for 34:1 with reversed output. Compare the signed slope over multiple points and repeat in reverse after taking up play again. Retain the raw data, fixture description and uncertainty. A matching measurement would resolve the hardware ratio. Explaining the published number still requires the authors' original calculation or clarification.
+
 ## Geometry and conversion
 
 - 107 B-rep bodies are tessellated with Open CASCADE, 0.065 mm linear and 0.32 rad angular deflection. The scene uses metres. Mesh positions are rounded to 0.001 mm and normals stored as normalized signed 16-bit integers.
