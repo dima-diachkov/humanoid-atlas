@@ -15,14 +15,16 @@ import {
 } from '../data/kneeDrive';
 import './KneeDriveResearch.css';
 
+const WolfViewer = lazy(() => import('./WolfViewer'));
 const KneeCadViewer = lazy(() => import('./KneeCadViewer'));
 const KneeAssemblyModel = lazy(() => import('./KneeAssemblyModel'));
 
-type SectionId = 'overview' | 'cad' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
+type SectionId = 'overview' | 'cad' | 'actuator' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
 
 const sections: { id: SectionId; label: string }[] = [
   { id: 'overview', label: 'Function and design' },
-  { id: 'cad', label: 'CAD model' },
+  { id: 'cad', label: 'Knee CAD' },
+  { id: 'actuator', label: 'Actuator CAD' },
   { id: 'problems', label: 'Challenges' },
   { id: 'architectures', label: 'Compare' },
   { id: 'materials', label: 'Materials' },
@@ -443,8 +445,8 @@ export default function KneeDriveResearch() {
   };
 
   return (
-    <div className="knee-research" key={activeSection === 'cad' ? 'cad' : 'research'}>
-      {activeSection !== 'cad' && <div className="knee-hero">
+    <div className="knee-research" key={activeSection === 'cad' || activeSection === 'actuator' ? activeSection : 'research'}>
+      {activeSection !== 'cad' && activeSection !== 'actuator' && <div className="knee-hero">
         <div className="knee-hero__copy">
           <span className="knee-hero__kicker">Research route 01 / hardware</span>
           <h1>Knee joint drive</h1>
@@ -471,6 +473,7 @@ export default function KneeDriveResearch() {
       </nav>
 
       <div className="knee-content" aria-live="polite">
+        {activeSection === 'actuator' && <Suspense fallback={loadingAssembly}><WolfViewer /></Suspense>}
         {activeSection === 'cad' && <Suspense fallback={loadingAssembly}><KneeCadViewer /></Suspense>}
         {activeSection === 'overview' && <OverviewSection />}
         {activeSection === 'problems' && <ProblemsSection />}

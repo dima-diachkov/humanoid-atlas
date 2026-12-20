@@ -4,9 +4,9 @@ Reviewed 2026-12-19 against [upstream be296ce](https://github.com/kingjulio8238/
 
 **Public release of the complete Atlas build is on hold.** The two WebXR hand files have a verified license. Permission to distribute the 14 PLYs and 14 STEP files through this fork remains unconfirmed. The [Atlas MIT notice](../LICENSE) covers the project software and associated documentation. We found no evidence that the upstream maintainer can relicense those third-party assets.
 
-## New model reviewed 2026-12-20
+## New models reviewed 2026-12-20
 
-The [Lite V2 knee](lite-knee.md) is a separate MIT-licensed CAD export. The full build now contains 31 standalone 3D assets, with three cleared and the same 28 on hold. The checker verifies the exact GLB and license separately from the WebXR notices.
+The [Lite V2 knee](lite-knee.md) is a separate MIT-licensed CAD export. The [WOLF V1.1 actuator](wolf-actuator.md) is a CC BY-SA 4.0 adaptation of Anthrobotics’ STEP assembly. The full build contains 32 standalone 3D assets, with four cleared and the same 28 on hold. The checker verifies each approved GLB and its corresponding notice.
 
 ## Evidence by group
 

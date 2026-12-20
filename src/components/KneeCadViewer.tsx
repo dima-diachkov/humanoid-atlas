@@ -180,6 +180,7 @@ export default function KneeCadViewer() {
           <h3>Geometry and motion</h3>
           <p>These simplified Onshape exports show the external geometry of the lite variant.
             The model omits gearbox internals. Joint limits describe the simulation.</p>
+          <p><Link to="#actuator">Inspect a separate drive · WOLF V1.1 →</Link></p>
           <a href={liteFolder} target="_blank" rel="noreferrer">CAD files ↗</a>{' · '}
           <a href={liteUrdf} target="_blank" rel="noreferrer">Robot description ↗</a>{' · '}
           <a href="/models/Lite-LICENSE.txt" target="_blank" rel="noreferrer">MIT license</a>

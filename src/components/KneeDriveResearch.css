@@ -345,3 +345,7 @@
   color: var(--knee-muted);
 }
 .knee-cad-entry a { color: #23665f; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 530px) {
+  .knee-section-nav button { padding-inline: 9px; font-size: .73rem; letter-spacing: .025em; }
+}

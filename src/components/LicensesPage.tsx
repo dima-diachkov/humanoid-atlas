@@ -1,3 +1,4 @@
+import { wolfLicense, wolfStep } from '../data/wolf';
 import { Helmet } from 'react-helmet-async';
 import atlasLicense from '../../LICENSE?raw';
 
@@ -56,6 +57,11 @@ export default function LicensesPage({ onBack }: { onBack: () => void }) {
           <p>
             The knee drive uses original procedural Three.js assemblies and SVG diagrams.
             No manufacturer CAD files are used to render those assemblies.
+          </p>
+          <p>
+            <a href={wolfStep}>WOLF V1.1 by Anthrobotics</a> is inspired by the RFX gearbox by Robin Fröjd.
+            Humanoid Atlas converted the STEP assembly, grouped and recolored the meshes, and compressed the GLB.
+            The adaptation is available under <a href={wolfLicense}>CC BY-SA 4.0</a>.
           </p>
           <p>
             The Berkeley Humanoid Lite V2 knee uses three simplified meshes from{' '}

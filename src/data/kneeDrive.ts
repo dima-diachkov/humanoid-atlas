@@ -1,3 +1,4 @@
+import { wolfSpec, wolfStep } from './wolf';
 import { liteFolder, liteUrdf } from './liteKnee';
 
 export type EvidenceStatus = 'confirmed' | 'manufacturer-claim' | 'research-result' | 'hypothesis';
@@ -110,6 +111,16 @@ export interface MassReductionPath {
 const verifiedAt = '2026-12-05';
 
 export const kneeSources: EvidenceSource[] = [
+  {
+    id: 'src-wolf-step', title: 'WOLF actuator · AP242 assembly',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
+    url: wolfStep, note: 'STEP geometry including both tessellated crossed-roller bearings. Original upload identified as V1.1.',
+  },
+  {
+    id: 'src-wolf-v11', title: 'WOLF V1.1 · design, specifications and bill of materials',
+    publisher: 'Anthrobotics', kind: 'repository', lastVerified: '2026-12-20',
+    url: wolfSpec, note: 'Revision-specific component list and nominal dimensions. The tests reported in this revision cover V1.0.',
+  },
   {
     id: 'src-lite-cad', title: 'Berkeley Humanoid Lite V2 · lite CAD export',
     publisher: 'Berkeley Humanoids', kind: 'repository', lastVerified: '2026-12-20',

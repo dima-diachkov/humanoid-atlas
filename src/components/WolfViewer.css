@@ -1,0 +1,44 @@
+.wolf header p { margin: 5px 0 0; font-size: .88rem; }
+.wolf header p a { color: #23665f; padding: 0; background: transparent; text-decoration: underline; }
+.wolf .cad-view { align-self: stretch; }
+.wolf .cad-stage { height: clamp(410px, 52vh, 640px); flex-grow: 1; }
+.wolf .cad-info { padding: clamp(16px, 1.65vw, 26px); }
+.wolf .cad-angle { grid-template-columns: auto 1fr 76px; }
+.wolf .cad-angle output { font-size: 1rem; }
+.wolf-caption { border-top: 1px solid #304357; padding: 17px 20px; font: .85rem/1.35 var(--mono); color: #c1d9e8; }
+.wolf-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 15px 0; }
+.wolf-groups button {
+  display: flex; align-items: center; gap: 6px; padding: 7px; min-height: 36px;
+  font-size: clamp(.74rem, .95vw, .87rem); border: 1px solid var(--knee-line); text-align: left;
+}
+.wolf-groups button:hover { background: #edece7; }
+.wolf-groups button[aria-pressed=true] { background: #162a3b; color: white; border-color: #162a3b; }
+.wolf-groups button span { flex: 0 0 10px; height: 10px; border-radius: 50%; }
+.wolf-groups button small { margin-left: auto; font-size: .78rem; opacity: .8; }
+.wolf-selection { border-top: 1px solid var(--knee-line); padding-top: 14px; }
+.wolf-selection > span { display: block; font: .74rem var(--mono); color: #595f62; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.wolf-selection button { background: #23665f; color: white; padding: 10px 14px; width: 100%; }
+.wolf-selection button:hover { background: #194841; }
+.wolf-fallback { padding: 30px; text-align: center; position: absolute; inset: 0; display: grid; align-content: center; }
+.wolf-fallback p, .wolf-fallback a { color: #b7d6e8; }
+@media (min-width: 861px) and (max-height: 820px) {
+  .wolf .cad-stage { height: max(330px, calc(100vh - 398px)); }
+  .wolf-groups { gap: 3px; margin: 10px 0; }
+  .wolf-groups button { min-height: 29px; padding-block: 4px; }
+  .wolf-selection { padding-top: 9px; }
+  .wolf-selection p { line-height: 1.35; }
+  .wolf-caption { padding: 11px 16px; }
+}
+@media (max-width: 860px) {
+  .wolf .cad-stage { height: clamp(300px, 48vh, 460px); }
+  .wolf .cad-toolbar button { padding-inline: 8px; }
+}
+@media (max-width: 530px) {
+  .wolf .cad-toolbar { padding-inline: 6px; }
+  .wolf .cad-toolbar button { padding-inline: clamp(3px, 1.25vw, 6px); font-size: clamp(.64rem, 3vw, .77rem); }
+  .wolf-caption { padding: 10px 12px; font-size: .78rem; }
+  .wolf .cad-angle { gap: 7px; grid-template-columns: auto 1fr 60px; }
+  .wolf-groups button { min-height: 40px; }
+  .wolf header p a { font-size: .84rem; }
+  .wolf .cad-info { padding: 14px; }
+}
