@@ -16,17 +16,19 @@ import {
 import { calculateKnee, initialCalculator, scenarios, type CalculatorState } from '../data/kneeTorque';
 import './KneeDriveResearch.css';
 
+const KneeValidation = lazy(() => import('./KneeValidation'));
 const KneeCalculator = lazy(() => import('./KneeCalculator'));
 
 const WolfViewer = lazy(() => import('./WolfViewer'));
 const KneeCadViewer = lazy(() => import('./KneeCadViewer'));
 const KneeAssemblyModel = lazy(() => import('./KneeAssemblyModel'));
 
-type SectionId = 'overview' | 'calculator' | 'cad' | 'actuator' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
+type SectionId = 'overview' | 'calculator' | 'validation' | 'cad' | 'actuator' | 'problems' | 'architectures' | 'materials' | 'ecosystem' | 'sources';
 
 const sections: { id: SectionId; label: string }[] = [
   { id: 'overview', label: 'Function and design' },
   { id: 'calculator', label: 'Torque calculator' },
+  { id: 'validation', label: 'Robot test & drives' },
   { id: 'cad', label: 'Knee CAD' },
   { id: 'actuator', label: 'Actuator CAD' },
   { id: 'problems', label: 'Challenges' },
@@ -265,6 +267,7 @@ function ArchitecturesSection({ calculator }: { calculator: CalculatorState }) {
       <div className="knee-cad-entry">
         {scenarios[id].label} · {demand ? demand.peak.torque.toFixed(1) + ' N·m peak / ' + demand.rms.toFixed(1) + ' N·m RMS / ' + (demand.maxSpeed * 30 / Math.PI).toFixed(1) + ' rpm max per knee' : 'Check motion inputs'}
         <Link to="#calculator">Edit torque demand →</Link>
+        <Link to="#validation">Check commercial drives →</Link>
       </div>
       <RotaryComparison />
       <div className="knee-panel knee-panel--full">
@@ -451,7 +454,7 @@ export default function KneeDriveResearch() {
   const [calculator, setCalculator] = useState(initialCalculator);
   const activeSection = sections.find((section) => section.id === hash.slice(1))?.id ?? 'overview';
 
-  const standalone = activeSection === 'cad' || activeSection === 'actuator' || activeSection === 'calculator';
+  const standalone = activeSection === 'validation' || activeSection === 'cad' || activeSection === 'actuator' || activeSection === 'calculator';
   const selectSection = (section: SectionId) => {
     if (section !== activeSection) navigate({ search, hash: section });
   };
@@ -484,7 +487,10 @@ export default function KneeDriveResearch() {
         ))}
       </nav>
 
-      <div className="knee-content" aria-live={activeSection === 'calculator' ? 'off' : 'polite'}>
+      <div className="knee-content" aria-live={activeSection === 'calculator' || activeSection === 'validation' ? 'off' : 'polite'}>
+        {activeSection === 'validation' && <Suspense fallback={<div role="status">Loading robot test…</div>}>
+          <KneeValidation state={calculator} />
+        </Suspense>}
         {activeSection === 'calculator' && <Suspense fallback={<div role="status">Loading calculator…</div>}>
           <KneeCalculator state={calculator} update={setCalculator} />
         </Suspense>}

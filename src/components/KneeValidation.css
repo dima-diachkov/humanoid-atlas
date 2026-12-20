@@ -1,0 +1,36 @@
+.kv .kv-intro { margin: 8px 0 19px; font-size: .96rem; }
+.kv-test { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(330px, 1fr); }
+.kv-plot, .kv-summary { padding: clamp(14px, 2vw, 28px); min-width: 0; }
+.kv-plot { background: var(--deep); color: #d3e2ea; font: .9rem var(--type); display: flex; flex-direction: column; justify-content: center; }
+.kv-plot svg { width: 100%; max-height: 330px; margin-top: 12px; fill: #c5d5e0; font: 15px var(--type); }
+.kv-plot .kt-readings { margin-top: 12px; border-bottom: 0; }
+.kv-plot .kt-readings b { font-size: 1rem; }
+.kv-summary { background: var(--knee-card); border: 1px solid var(--knee-line); }
+.kv-switch { display: flex; gap: 5px; flex-wrap: wrap; }
+.kv-switch button { flex: 1 0 auto; padding: 10px 8px; }
+.kv-switch button[aria-pressed=true] { background: #e4f2ee; color: var(--green); border-color: var(--green); box-shadow: inset 0 -3px var(--green); }
+.kv .kv-summary p, .kv-summary table { margin-top: 15px; }
+.kv-error { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; color: #97401b; font: 1rem var(--type); margin-top: 19px; }
+.kv-error strong { font: 2.2rem var(--type); letter-spacing: -.05em; }
+.kv .kt-drive .kv-switch { margin-top: 18px; max-width: 700px; }
+.kv-load { background: var(--deep); color: var(--accent); margin: 12px 0 0; font: 1.07rem/1.5 var(--type); padding: 13px; }
+.kv .kt-drive tbody tr:nth-child(3) { background: transparent; }
+.kv .kt-drive :is(td, th) { padding: 13px 10px; }
+.kv .kt-drive small { display: block; margin-top: 4px; color: #535e5b; font-size: .81rem; }
+.kv .kt-drive :is(th,td):last-child { text-align: left; white-space: normal; min-width: 140px; }
+.kv-warning { color: #99411b; }
+.kv .kt-drive table a { font-size: .9rem; }
+@media (max-width: 880px) {
+  .kv-test { grid-template-columns: minmax(0,1fr); }
+  .kv .kt-drive th:first-child { white-space: normal; min-width: 175px; }
+  .kv .kt-drive .kt-scroll { max-width: 100%; }
+}
+@media (max-width: 580px) {
+  .kv-plot .kt-readings { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .kv-plot svg { font-size: 23px; }
+  .kv-plot .kt-legend { gap: 6px 12px; font-size: .75rem; }
+  .kv-plot .kt-scrub button { padding: 7px 4px; font-size: .78rem; }
+  .kv-summary :is(th,td) { padding: 9px 3px; font-size: .8rem; }
+  .kv .kt-drive { padding: 12px; }
+  .kv-load { font-size: .94rem; }
+}

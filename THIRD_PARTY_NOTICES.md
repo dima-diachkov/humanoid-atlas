@@ -37,3 +37,7 @@ The three architecture views use original procedural Three.js models and origina
 The two WebXR hand GLBs match the generic-hand assets. Copyright (c) 2019 Amazon. Preserve the [complete MIT notice](public/models/WebXR-LICENSE.txt) with the models.
 
 See [the inherited 3D audit](docs/ASSET_RIGHTS.md) for original sources, matching evidence and release decisions. Distribution rights remain unresolved for 14 PLYs and 14 Honpine STEP files. Other images, PDFs and videos require a separate review.
+
+## Herbert knee measurements
+
+[Herbert: design and realization of a full-sized anthropometrically correct humanoid robot](https://doi.org/10.3389/frobt.2015.00014), © 2015 Brennand Pierce and Gordon Cheng, Frontiers in Robotics and AI 2:14, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [data excerpt](src/data/herbertTrace.ts) adapts Figure 14B. We digitized one 16 s interval, interpolated and rounded angle and torque, reversed the torque sign and generated new charts and metrics. The article and images are not bundled. See the [reproduction notes](docs/knee-validation.md).

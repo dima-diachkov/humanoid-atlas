@@ -43,6 +43,10 @@ The [solver](../src/data/kneeTorque.ts) samples each moving stroke in 1,000 inte
 
 The step trajectories reverse each other in time. Their speeds have opposite signs at corresponding poses, but acceleration and torque are unchanged. The two directions have different power requirements. A 90° static bend under the same two-leg assumptions has r = 0.4/√2 m and τ = 83.21 N·m. The [checks](../src/data/kneeTorque.test.ts) compare against this hand calculation, independent finite differences of hip height, potential energy change, mass scaling, pause weighting, input limits and CSV output.
 
+## Hardware comparison
+
+[Herbert single-leg squat](knee-validation.md) compares one published angle and torque cycle with the unmodified model. On this trial the predicted peak is about 83% above the digitized peak. No global correction is applied. Use [Robot test & drives](http://127.0.0.1:4173/research/knee-drive#validation) to compare the recording, reconstruction or your active scenario with five commercial joint outputs.
+
 ## Drive comparison
 
 Example ideal rotary ratios divide torque and multiply speed. The default custom ratio is the [WOLF CAD result](wolf-actuator.md#why-315-and-34-differ). A constant perpendicular linear arm converts joint torque to force and angular velocity to rod velocity. A real linkage requires a pose-dependent arm. Maximum speed and peak torque are independent extrema and must be checked along the complete operating curve.

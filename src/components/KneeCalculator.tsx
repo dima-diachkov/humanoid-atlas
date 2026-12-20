@@ -1,3 +1,4 @@
+import { saveKneeCsv } from './saveKneeCsv';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { bounds, calculateKnee, caseIds, defaults, inRange, initialCalculator, kneeMethods, scenarios, strokeTime, torqueCsv, transmission,
@@ -26,15 +27,6 @@ function Entry({ field, value, change, label }: { field: Field; value: number; c
     </span>
     {!valid && <em>Enter {lo}–{hi}</em>}
   </label>;
-}
-
-function save(state: CalculatorState, d: Demand) {
-  const url = URL.createObjectURL(new Blob([torqueCsv(state, d)], { type: 'text/csv;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'knee-' + state.id + '.csv';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function DriveComparison({ state, update, d }: Props & { d: Demand }) {
@@ -111,8 +103,9 @@ export default function KneeCalculator({ state, update }: Props) {
       <div className="kt-title">
         <div><div className="knee-panel__eyebrow">Engineering / Single knee · Sagittal plane</div><h1>Knee torque calculator</h1></div>
         <div className="kt-actions">
+          <Link to="#validation">Robot test & drives →</Link>
           <button onClick={() => update(initialCalculator)}>Reset all</button>
-          <button disabled={!d} onClick={() => d && save(state, d)}>Export CSV ↓</button>
+          <button disabled={!d} onClick={() => d && saveKneeCsv('knee-' + id + '.csv', torqueCsv(state, d))}>Export CSV ↓</button>
         </div>
       </div>
       <div className="kt-cases" role="group" aria-label="Motion scenario">

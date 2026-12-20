@@ -115,6 +115,25 @@ const verifiedAt = '2026-12-05';
 
 export const kneeSources: EvidenceSource[] = [
   {
+    id: 'src-herbert', title: 'Herbert · single-leg squat, Figure 14B',
+    publisher: 'Brennand Pierce and Gordon Cheng · Frontiers in Robotics and AI', kind: 'paper',
+    publishedAt: '2015-06-25', lastVerified: '2026-12-20',
+    url: 'https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2015.00014/pdf#page=18',
+    note: 'Measured knee angle and torque, digitized under CC BY 4.0. No synchronized ground force in this figure.',
+  },
+  {
+    id: 'src-cubemars-output', title: 'AK80-64 KV80 · specifications and AK series comparison',
+    publisher: 'CubeMars', kind: 'manufacturer', lastVerified: '2026-12-20',
+    url: 'https://www.cubemars.com/goods.php?id=1143',
+    note: '48 V columns for AK10-9 V3.0 KV60 and AK80-64 KV80. Rated and no-load speeds differ.',
+  },
+  {
+    id: 'src-cubemars-akh', title: 'AKH70-48 V1.0 KV41 · motor specifications',
+    publisher: 'CubeMars', kind: 'manufacturer', lastVerified: '2026-12-20',
+    url: 'https://img.cubemars.com/products/cubemars-product-parameter/AKH70-48-V1.0-KV41-Product-Specification.pdf',
+    note: '48 V performance chart, rated point, peak torque and no-load speed.',
+  },
+  {
     id: 'src-knee-statics', title: 'Modern Robotics · Statics of open chains',
     publisher: 'Northwestern University', kind: 'paper', lastVerified: '2026-12-20', url: kneeMethods.statics,
     note: 'Section 5.2 explains joint torques from applied forces. The calculator reduces this to one vertical load.',
@@ -213,7 +232,7 @@ export const kneeSources: EvidenceSource[] = [
     publisher: 'maxon',
     url: 'https://www.maxongroup.com/en-gb/maxon-launches-high-efficiency-joints-for-mobile-robots-255734',
     publishedAt: '2025-01-21',
-    lastVerified: verifiedAt,
+    lastVerified: '2026-12-20',
     kind: 'manufacturer',
     note: 'Manufacturer release covering the HEJ 70 and 90, cooling, and maximum ratings.',
   },
@@ -231,7 +250,7 @@ export const kneeSources: EvidenceSource[] = [
     title: 'MA-p-100-30',
     publisher: 'MAB Robotics',
     url: 'https://www.mabrobotics.pl/product-page/ma-p-100-30',
-    lastVerified: verifiedAt,
+    lastVerified: '2026-12-20',
     kind: 'manufacturer',
     note: 'Manufacturer data for rated and peak torque, mass, speed, and price.',
   },
