@@ -82,11 +82,18 @@ Vercel initially classified two attempts as production. One was removed and one 
 
 ## 5. Prioritized roadmap
 
-### Current priority — Commercial research pilot
+### Current priority — Legal review and commercial research pilot
+
+Before sharing commercial deliverables, separate the public Atlas fork from private research storage. The first proposed product is an independently authored, manually reviewed B2B industry brief. The operator, customer jurisdictions and legal classification still need confirmation. No clearance for sales is implied.
+
+- [x] Recheck the public fork and release inventory. The fork is visible without login. The 3D check still holds 28 files. The check does not cover the separate drawings, photographs, video or data rights.
+- [ ] Confirm the seller, buyer countries and customer type. Review financial research boundaries, conflicts, AI editorial responsibility, privacy, marketing, taxes and contract terms in those jurisdictions before offering a paid pilot.
+- [ ] Record rights by source and permitted use, including commercial display, redistribution, exports and derived data. Resolve inherited files in existing public copies as well as future releases.
+- [ ] Check brand rights, independent operator disclosures, hosting eligibility, retention and vendor terms. Keep unreviewed AI analysis outside the commercial product.
 
 - [x] Record the [commercial proposal and initial audit](commercial-plan.md) and prepare an English [supplier brief](supplier-brief.md). The buyer, price and test thresholds are hypotheses.
 - [x] Review the inherited data structure. The 178 supplier links lack row-level evidence fields. All seven raw material links remain unverified after an initial search.
-- [ ] Next, prepare a ten-company coverage list for magnets and rotors. Attach dated evidence and isolate unsupported buyer claims before presenting the sample.
+- [ ] In parallel, prepare a ten-company coverage list for magnets and rotors. Attach dated evidence and isolate unsupported buyer claims before presenting the sample.
 - [ ] Test demand with qualified research teams, track actual purchases and renewals, and measure research costs. No outreach, payment or subscription has occurred.
 - [ ] Build paid access and change alerts only if buyers demonstrate recurring demand.
 
@@ -161,3 +168,4 @@ Release changes as logical commits in the user fork. Validate locally with `pnpm
 | 2026-12-20 | Added the [knee torque calculator](knee-torque.md) in `1166ff8`. At 60 kg and 400 mm per link the reference squat peaks at 93.35 N·m per knee and single support at 160.70 N·m. Build, 117 tests and targeted lint passed. Checked four scenarios, time and speed inputs, playback, invalid inputs, reset, CSV and Compare on local preview, including narrow layouts down to 320 px. The 3D release check still holds 28 unrelated legacy assets. No Vercel deployment or main merge performed. |
 | 2026-12-20 | Compared [Herbert's squat and five actuators](knee-validation.md) in `bd47873`. Digitized 321 paired points under CC BY 4.0. The estimated 96.1 N·m peak exceeds the recorded 52.6 N·m by 82.5%. No correction applied. Build, 126 tests and targeted lint passed. Locally checked the chart, measured angles, slider and peak, three load choices, 70 kg step input transfer, CSV download, desktop and 320 px layouts. The 3D release check still holds 28 unrelated legacy assets. No deployment or main merge performed. |
 | 2026-12-25 | Shifted priority to monetizing supplier and materials research. Added a pilot proposal, a seven-link evidence review and a worked JL MAG example. The combined robots and industrial servo motor category represents 5.61% of H1 2026 group revenue. Humanoid-only sales remain unknown. Documentation only. No UI, deployment, outreach or billing changes. |
+| 2026-12-25 | Added a commercial launch review to the roadmap. Confirmed public fork visibility and repeated the asset check. Separate pilot content, source rights and jurisdiction review from the full site's release. No change to public access, application behavior, deployment or billing. |
