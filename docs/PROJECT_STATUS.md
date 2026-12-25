@@ -1,19 +1,19 @@
 # Humanoid Atlas — Project status and roadmap
 
-Last updated: 2026-12-20. This is the living project record. Update it alongside implementation, tests, research, and releases. Keep the current status concise and retain a dated log of meaningful decisions.
+Last updated: 2026-12-25. This is the living project record. Update it alongside implementation, tests, research, and releases. Keep the current status concise and retain a dated log of meaningful decisions.
 
 ## 1. Product goal and operating decisions
 
-Build an engineering research portal for humanoid robotics. A user can select a body node, understand its function and construction, identify technical limitations, compare candidate architectures, and follow materials, manufacturing processes, suppliers, research, and supporting evidence.
+Build a commercial research portal that helps buyers identify which material producers, component suppliers and manufacturing specialists could capture growth as humanoid robotics scales. Use engineering evidence to trace demand through the supply chain, test commercial claims and quantify their significance to each business.
 
 - Conversation with the owner is in Ukrainian. The site, data, and technical documentation are in English.
-- Begin with the knee drive. Establish a reusable research format before expanding to other body nodes.
+- Use the existing knee drive as a worked example. Prioritize a paid research pilot. Blender is optional if it improves a buyer-facing example. Defer additional physics, digital prototypes and body nodes.
 - Retain the Atlas React/TypeScript/Vite stack and use React Three Fiber and Three.js for interactive models. The current research route works without AI keys.
 - Engineering illustrations represent generalized assemblies. Product-specific geometry and performance need sources and appropriate usage rights.
 - Preserve the existing MIT license for the upstream code. Track independent third-party asset licenses in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 - Store research data in structured TypeScript for the MVP. Record source URLs, dates, evidence status, conditions, and unknowns. Keep OEM supply claims separate from catalog product availability.
 - Avoid unsupported numerical improvement estimates, price assumptions, or comparisons of peak and continuous ratings. Label any illustrative design values and calculation assumptions.
-- Registration, payments, database migration, automated collection, and public AI requests are outside the current MVP. AI features must degrade gracefully without a key. Any future public AI endpoint needs server-side secrets and usage limits.
+- Validate the commercial offer before implementing registration, live payments, database migration, automated collection or public AI requests. AI features must degrade gracefully without a key. Any future public AI endpoint needs server-side secrets and usage limits.
 - No paid services or custom domain purchases are authorized for the current phase.
 
 ## 2. Source control, environments, and current release
@@ -82,6 +82,18 @@ Vercel initially classified two attempts as production. One was removed and one 
 
 ## 5. Prioritized roadmap
 
+### Current priority — Commercial research pilot
+
+- [x] Record the [commercial proposal and initial audit](commercial-plan.md) and prepare an English [supplier brief](supplier-brief.md). The buyer, price and test thresholds are hypotheses.
+- [x] Review the inherited data structure. The 178 supplier links lack row-level evidence fields. All seven raw material links remain unverified after an initial search.
+- [ ] Next, prepare a ten-company coverage list for magnets and rotors. Attach dated evidence and isolate unsupported buyer claims before presenting the sample.
+- [ ] Test demand with qualified research teams, track actual purchases and renewals, and measure research costs. No outreach, payment or subscription has occurred.
+- [ ] Build paid access and change alerts only if buyers demonstrate recurring demand.
+
+### Existing engineering work and release backlog
+
+The following phases preserve completed work and open issues. Public release checks still apply. New engineering scope is deferred.
+
 ### Phase 1 — Close and verify the current knee MVP
 
 - [x] Maintain a live project record in this repository.
@@ -116,7 +128,7 @@ Vercel initially classified two attempts as production. One was removed and one 
 - [x] Verify representative cases against analytical statics, finite differences and work balance. Cover edge conditions and document the mechanics references.
 - [x] Compare the calculator with a physical knee cycle. Herbert Figure 14B supplies synchronized angle and torque only. Preserve the observed mismatch and the publication's conflicting peak statements.
 - [x] Screen five manufacturer configurations by peak, rated torque, speed definition and time above rated. This is a preliminary comparison only.
-- [ ] Next, validate a second cycle with synchronized ground and support reactions, center of pressure, measured joint angle and torque, and segment masses. Check measured torque–speed maps, installed mass and thermal/overload limits before choosing hardware.
+- [ ] When engineering work resumes, validate a second cycle with synchronized ground and support reactions, center of pressure, measured joint angle and torque, and segment masses. Check measured torque–speed maps, installed mass and thermal/overload limits before choosing hardware.
 
 ### Phase 4 — Extend to more body nodes
 
@@ -148,3 +160,4 @@ Release changes as logical commits in the user fork. Validate locally with `pnpm
 | 2026-12-20 | Added [WOLF materials and static loads](wolf-actuator.md#load-cases-and-evidence) in `c711095`. Verified guide pp. 4–6, PolySonic PLA data, V1.2 changes and 51 mm row spacing. Checked all 13 component records, CAD isolation, torque presets, 12/6/3 sharing, overhung bearing reactions, desktop and 320 px layouts, and calculation without WebGL. Build, 105 tests and targeted lint passed. The full 3D release check still holds 28 unrelated legacy files. No deployment or main merge performed. |
 | 2026-12-20 | Added the [knee torque calculator](knee-torque.md) in `1166ff8`. At 60 kg and 400 mm per link the reference squat peaks at 93.35 N·m per knee and single support at 160.70 N·m. Build, 117 tests and targeted lint passed. Checked four scenarios, time and speed inputs, playback, invalid inputs, reset, CSV and Compare on local preview, including narrow layouts down to 320 px. The 3D release check still holds 28 unrelated legacy assets. No Vercel deployment or main merge performed. |
 | 2026-12-20 | Compared [Herbert's squat and five actuators](knee-validation.md) in `bd47873`. Digitized 321 paired points under CC BY 4.0. The estimated 96.1 N·m peak exceeds the recorded 52.6 N·m by 82.5%. No correction applied. Build, 126 tests and targeted lint passed. Locally checked the chart, measured angles, slider and peak, three load choices, 70 kg step input transfer, CSV download, desktop and 320 px layouts. The 3D release check still holds 28 unrelated legacy assets. No deployment or main merge performed. |
+| 2026-12-25 | Shifted priority to monetizing supplier and materials research. Added a pilot proposal, a seven-link evidence review and a worked JL MAG example. The combined robots and industrial servo motor category represents 5.61% of H1 2026 group revenue. Humanoid-only sales remain unknown. Documentation only. No UI, deployment, outreach or billing changes. |
